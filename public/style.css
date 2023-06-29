@@ -18,16 +18,24 @@ ul {
 
 li {
   margin-bottom: 10px;
+  width: 50%;
+  border-radius: 10px;
+  margin-right: -50%;
+  transform: translate(-50%, -50%);
+  left: 50%;
 }
 
 form {
   display: flex;
   position: absolute;
-  bottom: 5px; 
+  bottom: 5px;
   background-color: black;
   color: lime;
-  width: 100%;
-  border-radius: 10px
+  width: 50%;
+  border-radius: 10px;
+  margin-right: -50%;
+  transform: translate(-50%, -50%);
+  left: 50%;
 }
 
 #chat-input {
@@ -36,6 +44,7 @@ form {
   background-color: black;
   color: lime;
   border: 1px solid lime;
+  border-radius: 10px;
 }
 
 button {
@@ -47,10 +56,13 @@ button {
 }
 
 #user-count {
-  padding: 25px black;
   background-color: black;
   color: lime;
   top: 0;
   right: 0;
   position: absolute;
+  padding: 10px;
+  border-bottom: 1px solid lime;
+  border-left: 1px solid lime;
+  border-radius: 0 0 0 10px;
 }
