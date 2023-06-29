@@ -6,15 +6,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const messages = document.getElementById("messages");
 
   // Prompt for username when joining
-  //const username = prompt("Please enter your username:") || "Anonymous";
-  const username = "user"
+  const username = prompt("Please enter your username:") || "Anonymous";
+  //const username = "user"
   // Handle form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const message = input.value;
-    const data = { username, message }; // Include the username in the message data
-    socket.emit("chat message", data); // Send the message to the server
-    input.value = ""; // Clear the input field
+    if (message !== '') {
+      const data = { username, message }; // Include the username in the message data
+      socket.emit("chat message", data); // Send the message to the server
+      input.value = ""; // Clear the input field
+    } else {
+      console.log("You cannot send an empty message.")
+    }
   });
 
   // Handle incoming messages
