@@ -91,5 +91,10 @@ button {
 }
 
 ::selection {
-  background-color: #00000000;
-} 
+  background-color: lime;
+  color: black;
+}
+
+input:focus {
+  outline: 0;
+}

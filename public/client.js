@@ -12,12 +12,12 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const message = input.value;
-    if (message !== '') {
+    if (message !== "") {
       const data = { username, message }; // Include the username in the message data
       socket.emit("chat message", data); // Send the message to the server
       input.value = ""; // Clear the input field
     } else {
-      console.log("You cannot send an empty message.")
+      console.log("You cannot send an empty message.");
     }
   });
 
