@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("chat message", (msg) => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
-    li.textContent = `${msg} (${timestamp})`; // Append the timestamp to the message
+    li.innerHTML = `${msg} <span class="timestamp">(${timestamp})</span>`; // Wrap timestamp in a span with the timestamp class
     messages.appendChild(li);
   });
 });
