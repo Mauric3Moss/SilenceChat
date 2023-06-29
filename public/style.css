@@ -13,12 +13,6 @@ ul {
   padding: 0;
 }
 
-.timestamp {
-  font-size: 0.8em;
-  margin-left: 10px;
-  color: gray;
-}
-
 li {
   margin-bottom: 10px;
 }
@@ -37,3 +31,11 @@ button {
   padding: 5px 10px;
 }
 
+
+#chat-input {}
+
+  user-coundttop: 0;
+  right: 0;
+  position: absoltute;
+  display: n
+  ite;
