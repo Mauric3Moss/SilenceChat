@@ -66,6 +66,7 @@ button:hover {
 }
 button:active {
   background-image: linear-gradient(90deg, lime, black);
+  animation: 1s buttonMove alternate infinite
 }
 #user-count {
   background-color: black;
@@ -110,5 +111,10 @@ input:focus {
 }
 
 @keyframes buttonMove {
-  
+  from {
+    background-position-x: 0%;
+  }
+  to {
+    background-position-x: 100%;
+  }
 }
