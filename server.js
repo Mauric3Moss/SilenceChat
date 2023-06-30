@@ -16,7 +16,9 @@ io.on("connection", (socket) => {
   // Emit the updated count to all connected clients
   io.emit("user count", connectedUsers);
   
-  socket.on("")
+  socket.on("username", (usernames) => {
+    connectedUsersNames.push(usernames);
+  })
   
   // Handle incoming messages
   socket.on("chat message", (msg) => {
@@ -27,10 +29,12 @@ io.on("connection", (socket) => {
   // Handle disconnections
   socket.on("disconnect", () => {
     console.log("A user disconnected");
+    connectedUsersNames.splice(connectedUsers, 1)
     connectedUsers--; // Decrement the number of connected users
-
+    
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);
+    io.emit("usernames", connectedUsersNames)
   });
 });
 

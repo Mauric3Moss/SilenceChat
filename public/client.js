@@ -35,7 +35,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle user count update
   socket.on("user count", (count) => {
-    
     userCount.textContent = `Users online: ${count}`;
   });
+  
+  socket.on("username", (usernames) => {
+    const li = document.createElement("li");
+    li.innerHTML = `${}``;
+    messages.appendChild(li);
+  })
 });
