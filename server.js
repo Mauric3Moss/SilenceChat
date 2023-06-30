@@ -31,8 +31,8 @@ io.on("connection", (socket) => {
   // Handle disconnections
   socket.on("disconnect", () => {
     console.log("A user disconnected");
-    connectedUsersNames.splice(connectedUsers, 1)
     connectedUsers--; // Decrement the number of connected users
+    connectedUsersNames.splice(connectedUsers, 1)
     
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);

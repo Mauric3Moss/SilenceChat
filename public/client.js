@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
   socket.on("username", (usernames) => {
     const li = document.createElement("li");
-    li.innerHTML = `${usernames}`;
+    li.innerHTML = `<div style="color: red;">Active Users: ${usernames}</div>`;
     messages.appendChild(li);
   })
 });
