@@ -18,6 +18,9 @@ io.on("connection", (socket) => {
   
   socket.on("username", (usernames) => {
     connectedUsersNames.push(usernames);
+    for(let i = 0; i < connecterUsersNames.length; i++) {
+      
+    }
     io.emit("username", connectedUsersNames)
     console.log(connectedUsersNames)
   })
@@ -46,3 +49,18 @@ http.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
 
+function shuffleString(inputString) {
+  // Convert the string to an array of characters
+  const characters = inputString.split('');
+
+  // Perform Fisher-Yates shuffle algorithm
+  for (let i = characters.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [characters[i], characters[j]] = [characters[j], characters[i]];
+  }
+
+  // Join the shuffled characters back into a string
+  const shuffledString = characters.join('');
+
+  return shuffledString;
+}
