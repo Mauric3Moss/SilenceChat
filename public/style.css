@@ -55,8 +55,18 @@ button {
   color: lime;
   border-radius: 5px;
   border: 1px lime;
+  -webkit-user-select: none;  /* Chrome all / Safari all */
+  -moz-user-select: none;     /* Firefox all */
+  -ms-user-select: none;      /* IE 10+ */
+  user-select: none;  
 }
-
+button:hover {
+  color: black;
+  background-color: lime;
+}
+button:active {
+  background-image: linear-gradient(90deg, lime, black);
+}
 #user-count {
   background-color: black;
   color: lime;
