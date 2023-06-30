@@ -36,7 +36,7 @@ io.on("connection", (socket) => {
     
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);
-    io.emit("usernames", connectedUsersNames)
+    io.emit("username", connectedUsersNames)
   });
 });
 
