@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
   //const username = "user"
-  socket.emit("username", username)
+  socket.emit("username", username);
   // Handle form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -37,16 +37,20 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("user count", (count) => {
     userCount.textContent = `Users online: ${count}`;
   });
-  
+
   const userNames = document.getElementById("user-usernames");
-  
-  
+
   socket.on("username", (usernames) => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
-    for(let i = 0; i < usernames.length; i++) {
-      div.innerHTML += `<span style="color: red;">${usernames[i]}</span><br>`;
+    for (let i = 0; i < usernames.length; i++) {
+      if(!usernames[i].includes("--")) {
+        div.innerHTML += `${usernames[i]}<br>`;
+      } else {
+        let newName = usernames[i].replace("--", "");
+        div.innerHTML += `<span style="color: red;">${newName}</span><br>`;
+      } 
     }
     userNames.appendChild(div);
-  })
+  });
 });
