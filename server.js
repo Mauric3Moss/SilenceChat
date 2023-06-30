@@ -7,15 +7,17 @@ const io = require("socket.io")(http);
 app.use(express.static("public"));
 
 let connectedUsers = 0; // Variable to track the number of connected users
+let connectedUsersNames = [];
 
 // Handle socket.io connections
 io.on("connection", (socket) => {
   console.log("A user connected");
   connectedUsers++; // Increment the number of connected users
-
   // Emit the updated count to all connected clients
   io.emit("user count", connectedUsers);
-
+  
+  socket.on("")
+  
   // Handle incoming messages
   socket.on("chat message", (msg) => {
     console.log("Message received:", msg);
