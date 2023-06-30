@@ -18,8 +18,10 @@ io.on("connection", (socket) => {
   
   socket.on("username", (usernames) => {
     connectedUsersNames.push(usernames);
-    for(let i = 0; i < connecterUsersNames.length; i++) {
-      
+    for(let i = 0; i < connectedUsersNames.length; i++) {
+      if(connectedUsersNames[i].includes("--")) {
+        
+      }
     }
     io.emit("username", connectedUsersNames)
     console.log(connectedUsersNames)
