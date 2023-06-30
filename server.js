@@ -18,6 +18,8 @@ io.on("connection", (socket) => {
   
   socket.on("username", (usernames) => {
     connectedUsersNames.push(usernames);
+    io.emit("username", connectedUsersNames)
+    console.log(connectedUsersNames)
   })
   
   // Handle incoming messages

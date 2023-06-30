@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
   //const username = "user"
-  
+  socket.emit("username", username)
   // Handle form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
   socket.on("username", (usernames) => {
     const li = document.createElement("li");
-    li.innerHTML = `${}``;
+    li.innerHTML = `${usernames}`;
     messages.appendChild(li);
   })
 });
