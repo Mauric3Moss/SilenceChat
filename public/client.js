@@ -40,9 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
   
   const userNames = document.getElementById("user-usernames");
   
+  
   socket.on("username", (usernames) => {
-    const li = document.createElement("li");
-    li.innerHTML = `<div style="color: red;">Active Users: ${usernames}</div>`;
-    userNames.appendChild(li);
+    userNames.innerHTML = "";
+    const div = document.createElement("div");
+    for(let i = 0; i < usernames.length; i++) {
+      div.innerHTML += `<span style="color: red;">${usernames[i]}</span><br>`;
+    }
+    userNames.appendChild(div);
   })
 });
