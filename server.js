@@ -18,11 +18,13 @@ io.on("connection", (socket) => {
   
   socket.on("username", (usernames) => {
     connectedUsersNames.push(usernames);
-    for(let i = 0; i < connectedUsersNames.length; i++) {
-      if(connectedUsersNames[i].includes("--")) {
-        
-      }
-    }
+    // for(let i = 0; i < connectedUsersNames.length; i++) {
+    //   if(connectedUsersNames[i].includes("--")) {
+    //     connectedUsersNames[i].replace("--", "")
+    //     const shuffled = shuffleString(connectedUsersNames[i]);
+    //     connectedUsersNames[i] = shuffled;
+    //   }
+    // }
     io.emit("username", connectedUsersNames)
     console.log(connectedUsersNames)
   })
