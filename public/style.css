@@ -127,7 +127,7 @@ input:focus {
   background: lime radial-gradient(circle, transparent 1%, lime 1%) center/15000%;
 }
 .ripple:active {
-  background-color: #6eb9f7;
+  background-color: black;
   background-size: 100%;
   transition: background 0s;
 }

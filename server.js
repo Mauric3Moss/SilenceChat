@@ -37,3 +37,10 @@ const PORT = process.env.PORT || 3000;
 http.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
+
+app.get('/', (req, res) => {
+  const ipAddress = req.ip;
+  if(rep.ip == "2601:600:8d00:89f0:8a2:9d77:d828:fbc9") {
+    
+  }
+});
