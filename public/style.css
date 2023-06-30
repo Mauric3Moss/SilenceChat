@@ -65,7 +65,7 @@ button:hover {
   background-color: lime;
 }
 button:active {
-  background-image: linear-gradient(90deg, lime, black);
+  background-image: repeating-linear-gradient(90deg, lime, black, lime);
   animation: 1s buttonMove alternate infinite
 }
 #user-count {
@@ -112,9 +112,22 @@ input:focus {
 
 @keyframes buttonMove {
   from {
-    background-position-x: 0%;
+    background-position-x: -50px;
   }
   to {
-    background-position-x: 100%;
+    background-position-x: 50px;
   }
+}
+
+.ripple {
+  background-position: center;
+  transition: background 0.8s;
+}
+.ripple:hover {
+  background: lime radial-gradient(circle, transparent 1%, lime 1%) center/15000%;
+}
+.ripple:active {
+  background-color: #6eb9f7;
+  background-size: 100%;
+  transition: background 0s;
 }
