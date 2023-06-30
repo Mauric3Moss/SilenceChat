@@ -38,9 +38,11 @@ document.addEventListener("DOMContentLoaded", () => {
     userCount.textContent = `Users online: ${count}`;
   });
   
+  const userNames = document.getElementById("user-usernames");
+  
   socket.on("username", (usernames) => {
     const li = document.createElement("li");
     li.innerHTML = `<div style="color: red;">Active Users: ${usernames}</div>`;
-    messages.appendChild(li);
+    userNames.appendChild(li);
   })
 });
