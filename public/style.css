@@ -78,12 +78,13 @@ button:active {
   border-bottom: 1px solid lime;
   border-left: 1px solid lime;
   border-radius: 0 0 0 10px;
+  height: 17px;
 }
 
 #user-usernames {
   background-color: black;
   color: lime;
-  top: 7%;
+  top: 37px;
   right: 0;
   position: absolute;
   padding: 10px;
@@ -91,6 +92,7 @@ button:active {
   border-left: 1px solid lime;
   border-radius: 0 0 0 10px;
   height: 75%;
+  max-width: 5.5em;
 }
 
 /* Hide the scrollbar for all elements */

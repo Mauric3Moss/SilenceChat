@@ -26,7 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("chat message", (data) => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
-    li.innerHTML = `<span style="color: ${data.username.includes("--") ? "red" : "lime"};">${data.username.replace("--", "")}</span>: ${data.message} <span class="timestamp">(${timestamp})</span>`;
+    li.innerHTML = `<span style="color: ${
+      data.username.includes("--") ? "red" : "lime"
+    };">${data.username.replace("--", "")}</span>: ${
+      data.message
+    } <span class="timestamp">(${timestamp})</span>`;
     messages.appendChild(li);
   });
 
@@ -44,12 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
     for (let i = 0; i < usernames.length; i++) {
-      if(!usernames[i].includes("--")) {
+      if (!usernames[i].includes("--")) {
         div.innerHTML += `${usernames[i]}<br>`;
       } else {
         let newName = usernames[i].replace("--", "");
         div.innerHTML += `<span style="color: red;">${newName}</span><br>`;
-      } 
+      }
     }
     userNames.appendChild(div);
   });
