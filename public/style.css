@@ -65,8 +65,8 @@ button:hover {
   background-color: lime;
 }
 button:active {
-  background-image: repeating-linear-gradient(90deg, lime, black, lime);
-  animation: 1s buttonMove alternate infinite;
+  background-image: repeating-linear-gradient(0deg, lime, black, lime);
+  animation: 1s buttonMove reverse infinite;
 }
 #user-count {
   background-color: black;
@@ -128,10 +128,10 @@ input:focus {
 
 @keyframes buttonMove {
   from {
-    background-position-x: -50px;
+    background-position-y: -5px;
   }
   to {
-    background-position-x: 50px;
+    background-position-y: 5px;
   }
 }
 

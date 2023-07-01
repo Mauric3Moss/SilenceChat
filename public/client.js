@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("disconnect", () => {
-    alert("Too many users active, disconnected")
+    alert("Too many users active, disconnected. :)")
     socket.disconnect()
   })
 });
