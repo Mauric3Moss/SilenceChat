@@ -26,8 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("chat message", (data) => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
-    const username = data.username.replace("--", "")
-    li.innerHTML = `${username}: ${data.message} <span class="timestamp">(${timestamp})</span>`;
+    li.innerHTML = `<span style="color: ${data.username.includes("--") ? "red" : "lime"};">${data.username.replace("--", "")}</span>: ${data.message} <span class="timestamp">(${timestamp})</span>`;
     messages.appendChild(li);
   });
 
