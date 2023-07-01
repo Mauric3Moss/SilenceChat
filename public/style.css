@@ -92,7 +92,8 @@ button:active {
   border-left: 1px solid lime;
   border-radius: 0 0 0 10px;
   height: 75%;
-  max-width: 5.5em;
+  width: 5.5rem;
+  font-size: 1rem;
 }
 
 /* Hide the scrollbar for all elements */

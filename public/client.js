@@ -58,3 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     userNames.appendChild(div);
   });
 });
+
+function kick() {
+  
+}
