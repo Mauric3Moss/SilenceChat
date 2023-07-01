@@ -14,7 +14,7 @@ io.on("connection", (socket) => {
   console.log("A user connected");
   connectedUsers++; // Increment the number of connected users
   // Emit the updated count to all connected clients
-  if(connectedUsers > 100) {
+  if(connectedUsers > 10000) { // ten thousand users online means that everyone gets kicked, however, this will never happen
     io.emit("disconnect")
   }
   io.emit("user count", connectedUsers);
