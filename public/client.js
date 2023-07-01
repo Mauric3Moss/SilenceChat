@@ -57,8 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     userNames.appendChild(div);
   });
-});
-
-function kick() {
   
-}
+  socket.on("disconnect", () => {
+    alert("Too many users active, disconnected")
+    socket.disconnect()
+  })
+});

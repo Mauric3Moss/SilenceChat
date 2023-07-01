@@ -14,6 +14,9 @@ io.on("connection", (socket) => {
   console.log("A user connected");
   connectedUsers++; // Increment the number of connected users
   // Emit the updated count to all connected clients
+  if(connectedUsers > 100) {
+    io.emit("disconnect")
+  }
   io.emit("user count", connectedUsers);
   
   socket.on("username", (usernames) => {
@@ -53,18 +56,18 @@ http.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
 
-function shuffleString(inputString) {
-  // Convert the string to an array of characters
-  const characters = inputString.split('');
+// function shuffleString(inputString) {
+//   // Convert the string to an array of characters
+//   const characters = inputString.split('');
 
-  // Perform Fisher-Yates shuffle algorithm
-  for (let i = characters.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [characters[i], characters[j]] = [characters[j], characters[i]];
-  }
+//   // Perform Fisher-Yates shuffle algorithm
+//   for (let i = characters.length - 1; i > 0; i--) {
+//     const j = Math.floor(Math.random() * (i + 1));
+//     [characters[i], characters[j]] = [characters[j], characters[i]];
+//   }
 
-  // Join the shuffled characters back into a string
-  const shuffledString = characters.join('');
+//   // Join the shuffled characters back into a string
+//   const shuffledString = characters.join('');
 
-  return shuffledString;
-}
+//   return shuffledString;
+// }
