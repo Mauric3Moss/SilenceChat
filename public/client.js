@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
     li.innerHTML = `<span style="color: ${
-      data.username.includes("--") ? "red" : "lime"
+      data.username.includes("--") ? "red" : "white"
     };">${data.username.replace("--", "")}</span>: ${
       data.message
     } <span class="timestamp">(${timestamp})</span>`;

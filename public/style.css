@@ -1,8 +1,8 @@
 body {
   font-family: Arial, sans-serif;
   margin: 0;
-  background-color: #343434;
-  color: lime;
+  background-color: black;
+  color: white;
 }
 
 .container {
@@ -32,7 +32,7 @@ form {
   position: absolute;
   bottom: 5px;
   background-color: black;
-  color: lime;
+  color: white;
   width: 50%;
   border-radius: 10px;
   margin-right: -50%;
@@ -44,17 +44,17 @@ form {
   flex-grow: 1;
   padding: 5px;
   background-color: black;
-  color: lime;
-  border: 1px solid lime;
+  color: white;
+  border: 1px solid white;
   border-radius: 10px;
 }
 
 button {
   padding: 5px 10px;
   background-color: black;
-  color: lime;
+  color: white;
   border-radius: 5px;
-  border: 1px lime;
+  border: 1px white;
   -webkit-user-select: none; /* Chrome all / Safari all */
   -moz-user-select: none; /* Firefox all */
   -ms-user-select: none; /* IE 10+ */
@@ -62,34 +62,33 @@ button {
 }
 button:hover {
   color: black;
-  background-color: lime;
+  background-color: white;
 }
 button:active {
-  background-image: repeating-linear-gradient(0deg, lime, black, lime);
+  background-image: repeating-linear-gradient(0deg, white, black, white);
   animation: 1s buttonMove reverse infinite;
 }
 #user-count {
   background-color: black;
-  color: lime;
+  color: white;
   top: 0;
   right: 0;
   position: absolute;
   padding: 10px;
-  border-bottom: 1px solid lime;
-  border-left: 1px solid lime;
+  border-bottom: 1px solid white;
+  border-left: 1px solid white;
   border-radius: 0 0 0 10px;
   height: 17px;
 }
 
 #user-usernames {
   background-color: black;
-  color: lime;
+  color: white;
   top: 37px;
   right: 0;
   position: absolute;
   padding: 10px;
-  border-bottom: 1px solid lime;
-  border-left: 1px solid lime;
+  
   border-radius: 0 0 0 10px;
   height: 75%;
   width: 5.5rem;
@@ -118,7 +117,7 @@ button:active {
 }
 
 ::selection {
-  background-color: lime;
+  background-color: white;
   color: black;
 }
 
@@ -140,7 +139,7 @@ input:focus {
   transition: background 0.8s;
 }
 .ripple:hover {
-  background: lime radial-gradient(circle, transparent 1%, lime 1%)
+  background: white radial-gradient(circle, transparent 1%, white 1%)
     center/15000%;
 }
 .ripple:active {
