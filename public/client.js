@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
       data.username.includes("--") ? "red" : "white"
     };">${data.username.replace("--", "")}</span>: ${
       data.message
-    } <span class="timestamp">(${timestamp})</span>`;
+    }`;
     messages.appendChild(li);
   });
 
