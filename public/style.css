@@ -1,8 +1,41 @@
+@import url("https://fonts.googleapis.com/css2?family=Geo&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500&display=swap");
+/* A set of default style */
+:root {
+  text-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
+    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
+    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
+    rgba(187, 0, 255, 1) 0px 0px 3px;
+  /* Generic sizing for the page */
+  --wrapper-height: 75vh;
+  --avatar-max-width: 140px;
+
+  /* Fonts for different elements */
+  --font-family: "Fredoka";
+  --font-family-header: "Fredoka";
+  --font-family-list: sans-serif;
+
+  /* Colors you'll see cascade through the elements */
+
+  /* To set your own use custom-theme.css with `custom-theme` in settings.json `theme` property */
+  --color-bg: #000000; /* Used for the page body background */
+  --color-bg-alt: #bb00ff; /* Used for social icons on hover */
+  --color-text-main: #ffffff; /* List text ann social icons on hover */
+  --color-primary: #bb00ff; /* Headers and borders */
+  --color-forms: #bb00ff; /* Form borders and highlights */
+  --color-forms-focus: #bb00ff; /* Form borders and highlights */
+  --color-buttons: #bb00ff; /* Button colors */
+}
+
 body {
-  font-family: 'Roboto Mono', monospace;
+  text-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
+    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
+    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
+    rgba(187, 0, 255, 1) 0px 0px 3px;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  text-align: center;
   margin: 0;
-  background-color: black;
-  color: white;
 }
 
 .container {
@@ -50,24 +83,26 @@ form {
 }
 
 button {
-  padding: 5px 10px;
-  background-color: black;
-  color: white;
+  border: 2px solid var(--color-forms);
   border-radius: 5px;
-  border: 1px white;
-  -webkit-user-select: none; /* Chrome all / Safari all */
-  -moz-user-select: none; /* Firefox all */
-  -ms-user-select: none; /* IE 10+ */
-  user-select: none;
+  transition: 1s;
+  font-family: var(--font-family-header);
+  color: var(--color-text-main);
+  background: var(--color-buttons);
 }
 button:hover {
-  color: black;
-  background-color: white;
+  border: 2px solid var(--color-forms);
+  border-radius: 5px;
+  transition: 1s;
+  font-family: var(--font-family-header);
+  color: var(--color-text-main);
+  background: var(--color-buttons);
+  box-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
+    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
+    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
+    rgba(187, 0, 255, 1) 0px 0px 3px;
 }
-button:active {
-  background-image: repeating-linear-gradient(0deg, white, black, white);
-  animation: 1s buttonMove reverse infinite;
-}
+
 #user-count {
   background-color: black;
   color: white;
@@ -123,27 +158,4 @@ button:active {
 
 input:focus {
   outline: 0;
-}
-
-@keyframes buttonMove {
-  from {
-    background-position-y: -5px;
-  }
-  to {
-    background-position-y: 5px;
-  }
-}
-
-.ripple {
-  background-position: center;
-  transition: background 0.8s;
-}
-.ripple:hover {
-  background: white radial-gradient(circle, transparent 1%, white 1%)
-    center/15000%;
-}
-.ripple:active {
-  background-color: black;
-  background-size: 100%;
-  transition: background 0s;
 }
