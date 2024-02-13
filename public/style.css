@@ -34,7 +34,6 @@ body {
     rgba(187, 0, 255, 1) 0px 0px 3px;
   font-family: var(--font-family);
   background-color: var(--color-bg);
-  text-align: center;
   margin: 0;
 }
 
@@ -49,7 +48,7 @@ ul {
   top: 0;
   position: absolute;
   width: 50%;
-  height: 75%;
+  height: 88%;
   padding: 25%;
   padding-top: 0;
   padding-bottom: 0;
@@ -58,6 +57,7 @@ ul {
 
 li {
   margin-bottom: 10px;
+  color: white;
 }
 
 form {
@@ -110,14 +110,10 @@ button:hover {
   right: 0;
   position: absolute;
   padding: 10px;
-  border-bottom: 1px solid white;
-  border-left: 1px solid white;
-  border-radius: 0 0 0 10px;
   height: 17px;
 }
 
 #user-usernames {
-  background-color: black;
   color: white;
   top: 37px;
   right: 0;

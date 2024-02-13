@@ -32,7 +32,13 @@ document.addEventListener("DOMContentLoaded", () => {
       data.message
     }`;
     messages.appendChild(li);
+    updateScroll()
   });
+  
+  function updateScroll(){
+    var element = document.getElementById("messages");
+    element.scrollTop = element.scrollHeight;
+}
 
   // Display user count
   const userCount = document.getElementById("user-count");
