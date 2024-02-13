@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const socket = io();
+  
+  var admin = false
 
   const form = document.getElementById("chat-form");
   const input = document.getElementById("chat-input");
@@ -7,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
-  log("<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.")
+  log("<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>")
   //const username = "user"
   socket.emit("username", username);
   // Handle form submission
@@ -31,7 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
   
   socket.on("blocked message", (data) => {
     if (data.username == username) {
-      
+      err("Swearing is not allowed!")
+    } else if (admin == true) {
+      err(data.username + " just sent a message that triggered our profanity filter!")
+      err(data.message)
     }
   });
   
@@ -39,6 +44,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const li = document.createElement("li");
       li.style.textAlign = "center"
       li.innerHTML = msg
+      messages.appendChild(li);
+      updateScroll()
+  }
+  
+  function err(msg){
+    const li = document.createElement("li");
+      li.style.textAlign = "center"
+      li.innerHTML = `
+      <span style="text-shadow: rgba(255, 0, 0, 1) 0px 0px 43px,
+    rgba(255, 0, 0, 1) 0px 0px 43px, rgba(255, 0, 0, 1) 0px 0px 33px,
+    rgba(255, 0, 0, 1) 0px 0px 23px, rgba(255, 0, 0, 1) 0px 0px 13px,
+    rgba(255, 0, 0, 1) 0px 0px 3px;">
+      ` + msg + `</span>`
       messages.appendChild(li);
       updateScroll()
   }
