@@ -17,8 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const data = { username, message }; // Include the username in the message data
       socket.emit("chat message", data); // Send the message to the server
       input.value = ""; // Clear the input field
-    } else {
-      console.log("You cannot send an empty message.");
     }
   });
 
@@ -26,11 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("chat message", (data) => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
-    li.innerHTML = `<span style="color: ${
-      data.username.includes("--") ? "red" : "white"
-    };">${data.username.replace("--", "")}</span>: ${
-      data.message
-    }`;
+    li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
     messages.appendChild(li);
     updateScroll()
   });
@@ -54,18 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
     for (let i = 0; i < usernames.length; i++) {
-      if (!usernames[i].includes("--")) {
-        div.innerHTML += `${usernames[i]}<br>`;
-      } else {
-        let newName = usernames[i].replace("--", "");
-        div.innerHTML += `<span style="color: red;">${newName}</span><br>`;
-      }
+        div.innerHTML += `${usernames[i]}<br>`
     }
     userNames.appendChild(div);
   });
   
   socket.on("disconnect", () => {
-    alert("Too many users active, disconnected. :)")
     socket.disconnect()
   })
 });
