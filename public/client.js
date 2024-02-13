@@ -23,7 +23,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle incoming messages
   socket.on("chat message", (data) => {
     const li = document.createElement("li");
-    const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
     li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
     messages.appendChild(li);
     updateScroll()
@@ -31,12 +30,11 @@ document.addEventListener("DOMContentLoaded", () => {
   
   socket.on("blocked message", (data) => {
     if (data.username == username) {
-      
+      const li = document.createElement("li");
+      li.innerHTML = `<span style="color:red;">No Profanity!</span>`
+      messages.appendChild(li);
+      updateScroll()
     }
-    const li = document.createElement("li");
-    li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
-    messages.appendChild(li);
-    updateScroll()
   });
   
   function updateScroll(){
@@ -64,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("disconnect", () => {
-    alert("Dissconnected")
+    alert("Disconnected")
     socket.disconnect()
   })
 });
