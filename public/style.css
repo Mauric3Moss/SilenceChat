@@ -76,10 +76,10 @@ form {
 #chat-input {
   flex-grow: 1;
   padding: 5px;
-  background-color: black;
-  color: white;
-  border: 1px solid white;
-  border-radius: 10px;
+  border: 2px solid var(--color-forms);
+  border-radius: 5px;
+  font-family: var(--font-family);
+  color: var(--color-primary);
 }
 
 button {
