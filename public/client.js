@@ -14,9 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const message = input.value;
     if (message !== "") {
-      const data = { username, message }; // Include the username in the message data
+      if (containsProfanity(message, true)) {
+      alert("No swearing")
+      } else {
+        const data = { username, message }; // Include the username in the message data
       socket.emit("chat message", data); // Send the message to the server
       input.value = ""; // Clear the input field
+      }
     }
   });
 

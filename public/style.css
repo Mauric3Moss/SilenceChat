@@ -121,10 +121,10 @@ button:hover {
   right: 0;
   position: absolute;
   padding: 10px;
-  
+  text-align: right;
   border-radius: 0 0 0 10px;
   height: 75%;
-  width: 5.5rem;
+  width: 30%;
   font-size: 1rem;
 }
 

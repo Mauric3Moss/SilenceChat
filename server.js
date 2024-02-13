@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
+const { containsProfanity } = require("@therohitdas/profanityjs");
 
 // Serve static files from the "public" directory
 app.use(express.static("public"));
