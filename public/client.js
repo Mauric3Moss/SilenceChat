@@ -14,13 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const message = input.value;
     if (message !== "") {
-      if (containsProfanity(message, true)) {
-      alert("No swearing")
-      } else {
-        const data = { username, message }; // Include the username in the message data
+      const data = { username, message }; // Include the username in the message data
       socket.emit("chat message", data); // Send the message to the server
       input.value = ""; // Clear the input field
-      }
     }
   });
 
@@ -28,6 +24,16 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("chat message", (data) => {
     const li = document.createElement("li");
     const timestamp = new Date().toLocaleTimeString(); // Get the current timestamp
+    li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
+    messages.appendChild(li);
+    updateScroll()
+  });
+  
+  socket.on("blocked message", (data) => {
+    if (data.username == username) {
+      
+    }
+    const li = document.createElement("li");
     li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
     messages.appendChild(li);
     updateScroll()
@@ -58,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("disconnect", () => {
+    alert("Dissconnected")
     socket.disconnect()
   })
 });

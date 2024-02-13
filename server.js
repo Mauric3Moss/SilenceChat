@@ -36,7 +36,11 @@ io.on("connection", (socket) => {
   // Handle incoming messages
   socket.on("chat message", (msg) => {
     console.log("Message received:", msg);
+    if (containsProfanity(JSON.stringify(msg), true)){
+    io.emit("blocked message", msg);
+    } else {
     io.emit("chat message", msg); // Broadcast the message to all connected clients
+    }
   });
 
   // Handle disconnections
