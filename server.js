@@ -12,7 +12,6 @@ let connectedUsersNames = [];
 
 // Handle socket.io connections
 io.on("connection", (socket) => {
-  console.log("A user connected");
   connectedUsers++; // Increment the number of connected users
   // Emit the updated count to all connected clients
   if(connectedUsers > 10000) { // ten thousand users online means that everyone gets kicked, however, this will never happen
@@ -21,6 +20,8 @@ io.on("connection", (socket) => {
   io.emit("user count", connectedUsers);
   
   socket.on("username", (usernames) => {
+    console.log(usernames + " connected.");
+    io.emit("connection", usernames)
     connectedUsersNames.push(usernames);
     // for(let i = 0; i < connectedUsersNames.length; i++) {
     //   if(connectedUsersNames[i].includes("--")) {

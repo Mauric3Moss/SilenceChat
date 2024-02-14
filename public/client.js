@@ -133,6 +133,10 @@ document.addEventListener("DOMContentLoaded", () => {
     userNames.appendChild(div);
   });
   
+  socket.on("connection", (usernames) => {
+    log(usernames + " connected.")
+  });
+  
   socket.on("disconnect", () => {
     err("You disconnected from the server. Try reloading the page.")
     input.disabled = true
