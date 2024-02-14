@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
   log("<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>")
-  if (username == "admin") {
+  if (username == "Admin") {
     admin = true
   }
   //const username = "user"
@@ -109,6 +109,19 @@ document.addEventListener("DOMContentLoaded", () => {
       updateScroll()
   }
   
+  function success(msg){
+    const li = document.createElement("li");
+      li.style.textAlign = "center"
+      li.innerHTML = `
+      <span style="text-shadow: rgba(0, 255, 0, 1) 0px 0px 43px,
+    rgba(0, 255, 0, 1) 0px 0px 43px, rgba(0, 255, 0, 1) 0px 0px 33px,
+    rgba(0, 255, 0, 1) 0px 0px 23px, rgba(0, 255, 0, 1) 0px 0px 13px,
+    rgba(0, 255, 0, 1) 0px 0px 3px;">
+      ` + msg + `</span>`
+      messages.appendChild(li);
+      updateScroll()
+  }
+  
   function updateScroll(){
     var element = document.getElementById("messages");
     element.scrollTop = element.scrollHeight;
@@ -134,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("connection", (usernames) => {
-    log(usernames + " connected.")
+    success(usernames + " connected.")
   });
   
   socket.on("disconnect", () => {
