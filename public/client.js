@@ -26,10 +26,14 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/msg <user> <message> - Send a private message to another user")
         log("/s <message> - Send a message to all online staff")
       } else if (fields[0].substring(1) == "msg") {
-        const data = { username, message };
+        if (fields[1] && fields[2]) {
+          const data = { username, message };
        socket.emit("command", data);
+        } else {
+          err("Invalid command: /msg [user] [message]")
+        }
       } else {
-        err("Invalid command. Type /help for help.")
+        err("Invalid command: Type /help for help.")
       }
     } else {
     if (message !== "") {
@@ -53,9 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
     var fields = message.split(' ');
     if (fields[0].substring(1) == "msg") {
       if (fields[1] == username) {
-        log("MSG: [" + data.username + " --> You] " + data.message)
-      } else if (data.username = username) {
-        log("MSG: [You --> " +  + "] " + data.message)
+        log("MSG: [" + data.username + " --> You] " + fields.slice(Math.max(fields.length - 100, 2)))
+      } else if (data.username == username) {
+        log("MSG: [You --> " + fields[1] + "] " + fields.slice(Math.max(fields.length - 100, 2)))
       }
     }
   });
