@@ -56,10 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = data.message
     var fields = message.split(' ');
     if (fields[0].substring(1) == "msg") {
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 2)))
       if (fields[1] == username) {
-        log("MSG: [" + data.username + " --> You] " + fields.slice(Math.max(fields.length - 100, 2)))
+        log("MSG: [" + data.username + " --> You] " + msg_message.replaceAll(',',' '))
       } else if (data.username == username) {
-        log("MSG: [You --> " + fields[1] + "] " + fields.slice(Math.max(fields.length - 100, 2)))
+        log("MSG: [You --> " + fields[1] + "] " + msg_message.replaceAll(',',' '))
+      } else if (admin == true) {
+        log("MSG: [" + data.username + " --> " + fields[1] + "] " + msg_message.replaceAll(',',' '))
       }
     }
   });
