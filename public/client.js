@@ -16,6 +16,13 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const message = input.value;
+    if (message.substring(0, 1) == "/") {
+      input.value = "";
+      var fields = message.split(' ');
+      if (fields[0].substring(1) == "help") {
+        log("Help Menu")
+      }
+    } else {
     if (message !== "") {
       const data = { username, message }; // Include the username in the message data
       socket.emit("chat message", data); // Send the message to the server
@@ -29,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     input.placeholder = "Type a message..."
     input.focus()
 }, 1000);
+    }
   });
 
   // Handle incoming messages
@@ -94,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("disconnect", () => {
+    err("You disconnected from the server. Try reloading the page.")
     input.disabled = true
     input.placeholder = "Not connected to server. Try reloading the page."
     socket.disconnect()
