@@ -20,7 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
       input.value = "";
       var fields = message.split(' ');
       if (fields[0].substring(1) == "help") {
+        log("<br>")
         log("Help Menu")
+        log("/help - Opens help menu")
+        log("/msg <user> <message> - Send a private message to another user")
+        log("/s <message> - Send a message to all online staff")
+      } else if (fields[0].substring(1) == "msg") {
+        socket.emit("command", message);
       }
     } else {
     if (message !== "") {
