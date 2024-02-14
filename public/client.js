@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const socket = io();
   
-  var admin = false
+  var admin = true
 
   const form = document.getElementById("chat-form");
   const input = document.getElementById("chat-input");
@@ -21,6 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
       socket.emit("chat message", data); // Send the message to the server
       input.value = ""; // Clear the input field
     }
+    input.disabled = true
+    input.placeholder = "Please wait before sending another message."
+    
+    setTimeout(function() {
+    input.disabled = false
+    input.placeholder = "Type a message..."
+    input.focus()
+}, 1000);
   });
 
   // Handle incoming messages
@@ -35,8 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (data.username == username) {
       err("Swearing is not allowed!")
     } else if (admin == true) {
-      err(data.username + " just sent a message that triggered our profanity filter!")
-      err(data.message)
+      err("'" + data.username + "' just sent a message that triggered our profanity filter!")
+      err('"' + data.message + '"')
     }
   });
   
@@ -86,7 +94,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("disconnect", () => {
-    alert("Disconnected")
+    input.disabled = true
+    input.placeholder = "Not connected to server. Try reloading the page."
     socket.disconnect()
   })
 });
