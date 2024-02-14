@@ -149,6 +149,9 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("connection", (usernames) => {
     success(usernames + " connected.")
   });
+  socket.on("disconnection", (usernames) => {
+    err(usernames + " disconnected.")
+  });
   
   socket.on("disconnect", () => {
     err("You disconnected from the server. Try reloading the page.")
