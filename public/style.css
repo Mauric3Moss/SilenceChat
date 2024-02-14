@@ -57,6 +57,7 @@ ul {
 }
 
 li {
+  word-break: break-all;
   margin-bottom: 10px;
   color: white;
   animation: slideInRight 1s cubic-bezier(0.33, 1, 0.68, 1) 0s 1 normal forwards;
