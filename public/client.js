@@ -47,6 +47,11 @@ document.addEventListener("DOMContentLoaded", () => {
 }, 1000);
     }
   });
+  
+  socket.on("command", (data) => {
+    
+  });
+  
 
   // Handle incoming messages
   socket.on("chat message", (data) => {
