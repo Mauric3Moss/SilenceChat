@@ -49,7 +49,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   
   socket.on("command", (data) => {
-    
+    const message = data.message
+    var fields = message.split(' ');
+    if (fields[0].substring(1) == "msg") {
+      if (fields[1] == username) {
+        log("MSG: [" + data.username + " --> You] " + data.message)
+      } else if (data.username = username) {
+        log("MSG: [You --> " +  + "] " + data.message)
+      }
+    }
   });
   
 
