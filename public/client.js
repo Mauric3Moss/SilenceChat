@@ -27,6 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/s <message> - Send a message to all online staff")
       } else if (fields[0].substring(1) == "msg") {
         socket.emit("command", message);
+      } else {
+        err("Invalid command. Type /help for help.")
       }
     } else {
     if (message !== "") {
