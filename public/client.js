@@ -47,10 +47,12 @@ document.addEventListener("DOMContentLoaded", () => {
         log("<br>");
         log("Help Menu");
         log("/help - Opens help menu");
-        log("/msg <user> <message> - Send a private message to another user");
-        log("/s <message> - Send a message to all online staff");
+        log("/msg [user] [message] - Send a private message to another user");
+        log("/s [message] - Send a message to all online staff");
         log("STAFF ONLY COMMANDS:");
-        log("/update <title> - Forces all users to update");
+        log("/update [title] - Forces all users to update");
+        log("/log [message] - Logs a system message to all users")
+        log("<br>NOTE: Staff can see all commands that you run<br>")
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
