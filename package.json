@@ -14,7 +14,7 @@
     "fastify": "^4.17.0",
     "handlebars": "^4.7.7",
     "socket.io": "^4.7.1",
-    "@therohitdas/profanityjs": "^0.1.2"
+    "@2toad/profanity": "^2.2.0"
   },
   "engines": {
     "node": "14.x"

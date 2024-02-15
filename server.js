@@ -2,7 +2,7 @@ const express = require("express");
 const app = express();
 const http = require("http").createServer(app);
 const io = require("socket.io")(http);
-const { containsProfanity } = require("@therohitdas/profanityjs");
+var profanity = require('@2toad/profanity').profanity;
 
 // Serve static files from the "public" directory
 app.use(express.static("public"));
@@ -37,7 +37,7 @@ io.on("connection", (socket) => {
   // Handle incoming messages
   socket.on("chat message", (msg) => {
     console.log("Message received:", msg);
-    if (containsProfanity(JSON.stringify(msg), true)){
+    if (profanity.exists(JSON.stringify(msg), true)){
     io.emit("blocked message", msg);
     } else {
     io.emit("chat message", msg); // Broadcast the message to all connected clients
@@ -46,7 +46,7 @@ io.on("connection", (socket) => {
   
   socket.on("command", (msg) => {
     console.log("Command received:", msg);
-    if (containsProfanity(JSON.stringify(msg), true)){
+    if (profanity.exists(JSON.stringify(msg), true)){
     io.emit("blocked message", msg);
     } else {
     io.emit("command", msg); // Broadcast the message to all connected clients
