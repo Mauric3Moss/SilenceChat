@@ -46,6 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/help - Opens help menu");
         log("/msg <user> <message> - Send a private message to another user");
         log("/s <message> - Send a message to all online staff");
+        log("STAFF ONLY COMMANDS:")
+        log("/update <title> - Forces all users to update")
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
@@ -54,6 +56,16 @@ document.addEventListener("DOMContentLoaded", () => {
           err("Invalid command: /msg [user] [message]");
         }
       } else if (fields[0].substring(1) == "s") {
+        if (fields[1]) {
+          const data = { username, message };
+          socket.emit("command", data);
+        } else {
+          err("Invalid command: /msg [user] [message]");
+        }
+      } else {
+        err("Invalid command: Type /help for help.");
+      }
+    } else if (fields[0].substring(1) == "") {
         if (fields[1]) {
           const data = { username, message };
           socket.emit("command", data);
@@ -213,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   socket.on("disconnect", () => {
-    err("You disconnected from the server. Try reloading the page.");
+    err("You disconnected from the server.");
     input.disabled = true;
     input.placeholder = "Not connected to server. Try reloading the page.";
     socket.disconnect();
