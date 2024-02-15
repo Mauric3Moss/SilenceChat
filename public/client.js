@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
   log("<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>")
-  if (username == "Admin") {
+  if (username == "EviclyBoss") {
     admin = true
   }
   //const username = "user"
