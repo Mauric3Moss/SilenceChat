@@ -83,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (admin) {
           const data = { username, message };
           socket.emit("command", data);
+          input.value = message
         } else {
           err("You don't have permission to run this command.");
         }
