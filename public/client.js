@@ -1,7 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
   const socket = io();
-  
-  var admin = false
+
+  var admin = false;
+  var newMsg = 0;
+  var focus = true;
 
   const form = document.getElementById("chat-form");
   const input = document.getElementById("chat-input");
@@ -9,10 +11,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Prompt for username when joining
   const username = prompt("Please enter your username:") || "Anonymous";
-  log("<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>")
+  log(
+    "<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+  );
   if (username == "EviclyBoss") {
-    admin = true
+    admin = true;
   }
+
+  document.addEventListener("visibilitychange", (event) => {
+    if (document.visibilityState == "visible") {
+      document.title = "VortexOS Chat";
+      focus = true;
+      newMsg = 0
+    } else {
+      if (newMsg > 0) {
+        document.title = "(" + newMsg + ") VortexOS Chat";
+        focus = false;
+      }
+    }
+  });
+
   //const username = "user"
   socket.emit("username", username);
   // Handle form submission
@@ -21,111 +39,136 @@ document.addEventListener("DOMContentLoaded", () => {
     const message = input.value;
     if (message.substring(0, 1) == "/") {
       input.value = "";
-      var fields = message.split(' ');
+      var fields = message.split(" ");
       if (fields[0].substring(1) == "help") {
-        log("<br>")
-        log("Help Menu")
-        log("/help - Opens help menu")
-        log("/msg <user> <message> - Send a private message to another user")
-        log("/s <message> - Send a message to all online staff")
+        log("<br>");
+        log("Help Menu");
+        log("/help - Opens help menu");
+        log("/msg <user> <message> - Send a private message to another user");
+        log("/s <message> - Send a message to all online staff");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
-       socket.emit("command", data);
+          socket.emit("command", data);
         } else {
-          err("Invalid command: /msg [user] [message]")
+          err("Invalid command: /msg [user] [message]");
         }
       } else {
-        err("Invalid command: Type /help for help.")
+        err("Invalid command: Type /help for help.");
       }
     } else {
-    if (message !== "") {
-      const data = { username, message }; // Include the username in the message data
-      socket.emit("chat message", data); // Send the message to the server
-      input.value = ""; // Clear the input field
-    }
-    input.disabled = true
-    input.placeholder = "Please wait before sending another message."
-    
-    setTimeout(function() {
-    input.disabled = false
-    input.placeholder = "Type a message..."
-    input.focus()
-}, 1000);
+      if (message !== "") {
+        const data = { username, message }; // Include the username in the message data
+        socket.emit("chat message", data); // Send the message to the server
+        input.value = ""; // Clear the input field
+      }
+      input.disabled = true;
+      input.placeholder = "Please wait before sending another message.";
+
+      setTimeout(function () {
+        input.disabled = false;
+        input.placeholder = "Type a message...";
+        input.focus();
+      }, 1000);
     }
   });
-  
+
   socket.on("command", (data) => {
-    const message = data.message
-    var fields = message.split(' ');
+    const message = data.message;
+    var fields = message.split(" ");
     if (fields[0].substring(1) == "msg") {
-      var msg_message = String(fields.slice(Math.max(fields.length - 100, 2)))
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 2)));
       if (fields[1] == username) {
-        log("MSG: [" + data.username + " --> You] " + msg_message.replaceAll(',',' '))
+        log(
+          "MSG: [" +
+            data.username +
+            " --> You] " +
+            msg_message.replaceAll(",", " ")
+        );
       } else if (data.username == username) {
-        log("MSG: [You --> " + fields[1] + "] " + msg_message.replaceAll(',',' '))
+        log(
+          "MSG: [You --> " + fields[1] + "] " + msg_message.replaceAll(",", " ")
+        );
       } else if (admin == true) {
-        log("MSG: [" + data.username + " --> " + fields[1] + "] " + msg_message.replaceAll(',',' '))
+        log(
+          "MSG: [" +
+            data.username +
+            " --> " +
+            fields[1] +
+            "] " +
+            msg_message.replaceAll(",", " ")
+        );
       }
     }
   });
-  
 
   // Handle incoming messages
   socket.on("chat message", (data) => {
+    newMsg++
     const li = document.createElement("li");
-    li.innerHTML = `<span style="color: ;">` + data.username + `</span> » ` + data.message
+    li.innerHTML =
+      `<span style="color: ;">` + data.username + `</span> » ` + data.message;
     messages.appendChild(li);
-    updateScroll()
+    updateScroll();
   });
-  
+
   socket.on("blocked message", (data) => {
     if (data.username == username) {
-      err("Swearing is not allowed!")
+      err("Swearing is not allowed!");
     } else if (admin == true) {
-      err("'" + data.username + "' just sent a message that triggered our profanity filter!")
-      err('"' + data.message + '"')
+      err(
+        "'" +
+          data.username +
+          "' just sent a message that triggered our profanity filter!"
+      );
+      err('"' + data.message + '"');
     }
   });
-  
-  function log(msg){
+
+  function log(msg) {
     const li = document.createElement("li");
-      li.style.textAlign = "center"
-      li.innerHTML = msg
-      messages.appendChild(li);
-      updateScroll()
+    li.style.textAlign = "center";
+    li.innerHTML = msg;
+    messages.appendChild(li);
+    updateScroll();
   }
-  
-  function err(msg){
+
+  function err(msg) {
     const li = document.createElement("li");
-      li.style.textAlign = "center"
-      li.innerHTML = `
+    li.style.textAlign = "center";
+    li.innerHTML =
+      `
       <span style="text-shadow: rgba(255, 0, 0, 1) 0px 0px 43px,
     rgba(255, 0, 0, 1) 0px 0px 43px, rgba(255, 0, 0, 1) 0px 0px 33px,
     rgba(255, 0, 0, 1) 0px 0px 23px, rgba(255, 0, 0, 1) 0px 0px 13px,
     rgba(255, 0, 0, 1) 0px 0px 3px;">
-      ` + msg + `</span>`
-      messages.appendChild(li);
-      updateScroll()
+      ` +
+      msg +
+      `</span>`;
+    messages.appendChild(li);
+    updateScroll();
   }
-  
-  function success(msg){
+
+  function success(msg) {
     const li = document.createElement("li");
-      li.style.textAlign = "center"
-      li.innerHTML = `
+    li.style.textAlign = "center";
+    li.innerHTML =
+      `
       <span style="text-shadow: rgba(0, 255, 0, 1) 0px 0px 43px,
     rgba(0, 255, 0, 1) 0px 0px 43px, rgba(0, 255, 0, 1) 0px 0px 33px,
     rgba(0, 255, 0, 1) 0px 0px 23px, rgba(0, 255, 0, 1) 0px 0px 13px,
     rgba(0, 255, 0, 1) 0px 0px 3px;">
-      ` + msg + `</span>`
-      messages.appendChild(li);
-      updateScroll()
+      ` +
+      msg +
+      `</span>`;
+    messages.appendChild(li);
+    updateScroll();
   }
-  
-  function updateScroll(){
+
+  function updateScroll() {
     var element = document.getElementById("messages");
     element.scrollTop = element.scrollHeight;
-}
+  }
 
   // Display user count
   const userCount = document.getElementById("user-count");
@@ -141,22 +184,22 @@ document.addEventListener("DOMContentLoaded", () => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
     for (let i = 0; i < usernames.length; i++) {
-        div.innerHTML += `${usernames[i]}<br>`
+      div.innerHTML += `${usernames[i]}<br>`;
     }
     userNames.appendChild(div);
   });
-  
+
   socket.on("connection", (usernames) => {
-    success(usernames + " connected.")
+    success(usernames + " connected.");
   });
   socket.on("disconnection", (usernames) => {
-    err(usernames + " disconnected.")
+    err(usernames + " disconnected.");
   });
-  
+
   socket.on("disconnect", () => {
-    err("You disconnected from the server. Try reloading the page.")
-    input.disabled = true
-    input.placeholder = "Not connected to server. Try reloading the page."
-    socket.disconnect()
-  })
+    err("You disconnected from the server. Try reloading the page.");
+    input.disabled = true;
+    input.placeholder = "Not connected to server. Try reloading the page.";
+    socket.disconnect();
+  });
 });
