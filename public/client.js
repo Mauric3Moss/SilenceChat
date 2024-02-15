@@ -36,6 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (admin == false) {
+      input.value = strip(input.value)
+    }
     const message = input.value;
     if (message.substring(0, 1) == "/") {
       input.value = "";
@@ -90,6 +93,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
+  
+  function strip(html){
+   let doc = new DOMParser().parseFromString(html, 'text/html');
+   return doc.body.textContent || "";
+}
 
   socket.on("command", (data) => {
     const message = data.message;
@@ -161,7 +169,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle incoming messages
   socket.on("chat message", (data) => {
-    newMsg++;
+    if (focus == false) {
+      newMsg++;
+    }
     const li = document.createElement("li");
     li.innerHTML =
       `<span style="color: ;">` + data.username + `</span> » ` + data.message;
@@ -247,11 +257,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   socket.on("connection", (usernames) => {
-    newMsg++;
+    if (focus == false) {
+      newMsg++;
+    }
     success(usernames + " connected.");
   });
   socket.on("disconnection", (usernames) => {
-    newMsg++;
+    if (focus == false) {
+      newMsg++;
+    }
     err(usernames + " disconnected.");
   });
 
