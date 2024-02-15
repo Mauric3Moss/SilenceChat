@@ -9,11 +9,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const input = document.getElementById("chat-input");
   const messages = document.getElementById("messages");
 
+  input.focus();
+
   // Prompt for username when joining
-  const username = prompt("Please enter your username:") || "Anonymous";
+  const username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
-    "<br>Welcome to Vortex Chat!<br>Please be follow the rules, and listen to staff.<br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+    "<br><h2>Welcome to Vortex Chat!</h2><br>Please be follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
   );
+
   if (username == "EviclyBoss") {
     admin = true;
   }
@@ -37,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     if (admin == false) {
-      input.value = strip(input.value)
+      input.value = strip(input.value);
     }
     const message = input.value;
     if (message.substring(0, 1) == "/") {
@@ -45,14 +48,16 @@ document.addEventListener("DOMContentLoaded", () => {
       var fields = message.split(" ");
       if (fields[0].substring(1) == "help") {
         log("<br>");
-        log("Help Menu");
+        log("HELP MENU");
+        log("--------------------------------------------------------------");
         log("/help - Opens help menu");
         log("/msg [user] [message] - Send a private message to another user");
         log("/s [message] - Send a message to all online staff");
         log("STAFF ONLY COMMANDS:");
         log("/update [title] - Forces all users to update");
-        log("/log [message] - Logs a system message to all users")
-        log("<br>NOTE: Staff can see all commands that you run<br>")
+        log("/log [message] - Logs a system message to all users");
+        log("--------------------------------------------------------------");
+        log("<br>");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
@@ -65,9 +70,16 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("Invalid command: /msg [user] [message]");
+          err("Invalid command: /s [message]");
         }
       } else if (fields[0].substring(1) == "update") {
+        if (admin) {
+          const data = { username, message };
+          socket.emit("command", data);
+        } else {
+          err("You don't have permission to run this command.");
+        }
+      } else if (fields[0].substring(1) == "log") {
         if (admin) {
           const data = { username, message };
           socket.emit("command", data);
@@ -95,11 +107,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-  
-  function strip(html){
-   let doc = new DOMParser().parseFromString(html, 'text/html');
-   return doc.body.textContent || "";
-}
+
+  function strip(html) {
+    let doc = new DOMParser().parseFromString(html, "text/html");
+    return doc.body.textContent || "";
+  }
 
   socket.on("command", (data) => {
     const message = data.message;
@@ -145,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       err("<br>UPDATE IN PROGRESS");
       err(msg_message.replaceAll(",", " ") + "<br>");
+      err("--------------------------------------------------------------");
       input.disabled = true;
       input.placeholder = "Update in progress.";
       setTimeout(function () {
@@ -159,6 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 err("Updating in 1...");
                 setTimeout(function () {
                   err("Updating...");
+                  err(
+                    "--------------------------------------------------------------"
+                  );
                   window.location.reload();
                 }, 1000);
               }, 1000);
@@ -166,6 +182,9 @@ document.addEventListener("DOMContentLoaded", () => {
           }, 1000);
         }, 1000);
       }, 2000);
+    } else if (fields[0].substring(1) == "log") {
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
+      log(msg_message.replaceAll(",", " "));
     }
   });
 
