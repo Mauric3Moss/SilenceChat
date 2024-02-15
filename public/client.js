@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.visibilityState == "visible") {
       document.title = "VortexOS Chat";
       focus = true;
-      newMsg = 0
+      newMsg = 0;
     } else {
       if (newMsg > 0) {
         document.title = "(" + newMsg + ") VortexOS Chat";
@@ -46,8 +46,8 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/help - Opens help menu");
         log("/msg <user> <message> - Send a private message to another user");
         log("/s <message> - Send a message to all online staff");
-        log("STAFF ONLY COMMANDS:")
-        log("/update <title> - Forces all users to update")
+        log("STAFF ONLY COMMANDS:");
+        log("/update <title> - Forces all users to update");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
@@ -64,9 +64,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       } else if (fields[0].substring(1) == "update") {
         if (admin) {
-          
+          const data = { username, message };
+          socket.emit("command", data);
         } else {
-          
+          err("You don't have permission to run this command.");
         }
       } else {
         err("Invalid command: Type /help for help.");
@@ -77,14 +78,16 @@ document.addEventListener("DOMContentLoaded", () => {
         socket.emit("chat message", data); // Send the message to the server
         input.value = ""; // Clear the input field
       }
-      input.disabled = true;
-      input.placeholder = "Please wait before sending another message.";
+      if (admin == false) {
+        input.disabled = true;
+        input.placeholder = "Please wait before sending another message.";
 
-      setTimeout(function () {
-        input.disabled = false;
-        input.placeholder = "Type a message...";
-        input.focus();
-      }, 1000);
+        setTimeout(function () {
+          input.disabled = false;
+          input.placeholder = "Type a message...";
+          input.focus();
+        }, 1000);
+      }
     }
   });
 
@@ -117,16 +120,48 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "s") {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       if (admin == true) {
-        log("STAFF MSG: [" + data.username + " → ALL STAFF] » " + msg_message.replaceAll(",", " "))
+        log(
+          "STAFF MSG: [" +
+            data.username +
+            " → ALL STAFF] » " +
+            msg_message.replaceAll(",", " ")
+        );
       } else if (data.username == username) {
-        log("STAFF MSG: [You → ALL STAFF] » " + msg_message.replaceAll(",", " "))
+        log(
+          "STAFF MSG: [You → ALL STAFF] » " + msg_message.replaceAll(",", " ")
+        );
       }
+    } else if (fields[0].substring(1) == "update") {
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
+      err("<br>UPDATE IN PROGRESS");
+      err(msg_message.replaceAll(",", " ") + "<br>");
+      input.disabled = true;
+      input.placeholder = "Update in progress.";
+      setTimeout(function () {
+        err("Updating in 5...");
+        setTimeout(function () {
+          err("Updating in 4...");
+          setTimeout(function () {
+            err("Updating in 3...");
+            setTimeout(function () {
+              err("Updating in 2...");
+              setTimeout(function () {
+                err("Updating in 1...");
+                setTimeout(function () {
+                  err("Updating...");
+                  window.location.reload();
+                }, 1000);
+              }, 1000);
+            }, 1000);
+          }, 1000);
+        }, 1000);
+      }, 2000);
     }
   });
 
   // Handle incoming messages
   socket.on("chat message", (data) => {
-    newMsg++
+    newMsg++;
     const li = document.createElement("li");
     li.innerHTML =
       `<span style="color: ;">` + data.username + `</span> » ` + data.message;
@@ -212,11 +247,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   socket.on("connection", (usernames) => {
-    newMsg++
+    newMsg++;
     success(usernames + " connected.");
   });
   socket.on("disconnection", (usernames) => {
-    newMsg++
+    newMsg++;
     err(usernames + " disconnected.");
   });
 
