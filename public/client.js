@@ -53,6 +53,13 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           err("Invalid command: /msg [user] [message]");
         }
+      } else if (fields[0].substring(1) == "s") {
+        if (fields[1]) {
+          const data = { username, message };
+          socket.emit("command", data);
+        } else {
+          err("Invalid command: /msg [user] [message]");
+        }
       } else {
         err("Invalid command: Type /help for help.");
       }
@@ -82,22 +89,29 @@ document.addEventListener("DOMContentLoaded", () => {
         log(
           "MSG: [" +
             data.username +
-            " --> You] " +
+            " → You] » " +
             msg_message.replaceAll(",", " ")
         );
       } else if (data.username == username) {
         log(
-          "MSG: [You --> " + fields[1] + "] " + msg_message.replaceAll(",", " ")
+          "MSG: [You → " + fields[1] + "] » " + msg_message.replaceAll(",", " ")
         );
       } else if (admin == true) {
         log(
           "MSG: [" +
             data.username +
-            " --> " +
+            " → " +
             fields[1] +
-            "] " +
+            "] » " +
             msg_message.replaceAll(",", " ")
         );
+      }
+    } else if (fields[0].substring(1) == "s") {
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
+      if (admin == true) {
+        log("STAFF MSG: [" + data.username + " → ALL STAFF] » " + msg_message.replaceAll(",", " "))
+      } else if (data.username == username) {
+        log("STAFF MSG: [You → ALL STAFF] » " + msg_message.replaceAll(",", " "))
       }
     }
   });
@@ -190,9 +204,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   socket.on("connection", (usernames) => {
+    newMsg++
     success(usernames + " connected.");
   });
   socket.on("disconnection", (usernames) => {
+    newMsg++
     err(usernames + " disconnected.");
   });
 
