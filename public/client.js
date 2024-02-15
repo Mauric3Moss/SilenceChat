@@ -62,15 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           err("Invalid command: /msg [user] [message]");
         }
-      } else {
-        err("Invalid command: Type /help for help.");
-      }
-    } else if (fields[0].substring(1) == "") {
-        if (fields[1]) {
-          const data = { username, message };
-          socket.emit("command", data);
+      } else if (fields[0].substring(1) == "update") {
+        if (admin) {
+          
         } else {
-          err("Invalid command: /msg [user] [message]");
+          
         }
       } else {
         err("Invalid command: Type /help for help.");
