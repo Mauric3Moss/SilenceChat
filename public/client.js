@@ -12,15 +12,10 @@ document.addEventListener("DOMContentLoaded", () => {
   input.focus();
 
   // Prompt for username when joining
-  const username = strip(prompt("Please enter your username:")) || "Anonymous";
+  var username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
     "<br><h2>Welcome to Vortex Chat!</h2><br>Please be follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
   );
-
-  if (username == "EviclyBoss") {
-    admin = true;
-    username == "<span>[ADMIN]</span> EviclyBoss"
-  }
 
   document.addEventListener("visibilitychange", (event) => {
     if (document.visibilityState == "visible") {
@@ -35,9 +30,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  //const username = "user"
-  a
-  socket.emit("username", username);
+  if (username == "EviclyBoss") {
+    admin = true;
+    username = `<span style="text-shadow: rgba(255, 0, 0, 1) 0px 0px 43px,
+    rgba(255, 0, 0, 1) 0px 0px 43px, rgba(255, 0, 0, 1) 0px 0px 33px,
+    rgba(255, 0, 0, 1) 0px 0px 23px, rgba(255, 0, 0, 1) 0px 0px 13px,
+    rgba(255, 0, 0, 1) 0px 0px 3px;">[ADMIN] EviclyBoss</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
+  } else {
+    socket.emit("username", username);
+  }
+
   // Handle form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -58,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         log("STAFF ONLY COMMANDS:");
         log("/update [title] - Forces all users to update");
         log("/log [message] - Logs a system message to all users");
-        log("/restart - Restarts chat servers")
+        log("/restart - Restarts chat servers");
         log("--------------------------------------------------------------");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
@@ -86,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (admin) {
           const data = { username, message };
           socket.emit("command", data);
-          input.value = message
+          input.value = message;
         } else {
           err("You don't have permission to run this command.");
         }
@@ -94,10 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (admin) {
           if (fields[1] == "confirm") {
             const data = { username, message };
-          socket.emit("command", data);
+            socket.emit("command", data);
             socket.emit("restart");
           } else {
-            err("Please run /restart confirm to confirm server restart.")
+            err("Please run /restart confirm to confirm server restart.");
           }
         } else {
           err("You don't have permission to run this command.");
@@ -126,10 +131,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function strip(html) {
     if (admin) {
-      return html
+      return html;
     } else {
       let doc = new DOMParser().parseFromString(html, "text/html");
-    return doc.body.textContent || "";
+      return doc.body.textContent || "";
     }
   }
 
@@ -206,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       log(msg_message.replaceAll(",", " "));
     } else if (fields[0].substring(1) == "restart") {
-      err("<h1>SERVERS RESTARTING</h1>")
+      err("<h1>SERVERS RESTARTING</h1>");
       input.disabled = true;
       input.placeholder = "Servers Restarting...";
       socket.disconnect();
@@ -306,13 +311,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus == false) {
       newMsg++;
     }
-    success(usernames + " connected.");
+    log(usernames + " connected.");
   });
   socket.on("disconnection", (usernames) => {
     if (focus == false) {
       newMsg++;
     }
-    err(usernames + " disconnected.");
+    log(usernames + " disconnected.");
   });
 
   socket.on("disconnect", () => {
