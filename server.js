@@ -52,6 +52,10 @@ io.on("connection", (socket) => {
     io.emit("command", msg); // Broadcast the message to all connected clients
     }
   });
+  
+  socket.on("restart", (msg) => {
+    http.close();
+  });
 
   // Handle disconnections
   socket.on("disconnect", (username) => {

@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (username == "EviclyBoss") {
     admin = true;
+    username == "<span>[ADMIN]</span> EviclyBoss"
   }
 
   document.addEventListener("visibilitychange", (event) => {
@@ -35,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   //const username = "user"
+  a
   socket.emit("username", username);
   // Handle form submission
   form.addEventListener("submit", (e) => {
@@ -93,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (fields[1] == "confirm") {
             const data = { username, message };
           socket.emit("command", data);
+            socket.emit("restart");
           } else {
             err("Please run /restart confirm to confirm server restart.")
           }
@@ -122,8 +125,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function strip(html) {
-    let doc = new DOMParser().parseFromString(html, "text/html");
+    if (admin) {
+      return html
+    } else {
+      let doc = new DOMParser().parseFromString(html, "text/html");
     return doc.body.textContent || "";
+    }
   }
 
   socket.on("command", (data) => {
@@ -200,7 +207,6 @@ document.addEventListener("DOMContentLoaded", () => {
       log(msg_message.replaceAll(",", " "));
     } else if (fields[0].substring(1) == "restart") {
       err("<h1>SERVERS RESTARTING</h1>")
-      err("Please wait, and then reload the page.")
       input.disabled = true;
       input.placeholder = "Servers Restarting...";
       socket.disconnect();
