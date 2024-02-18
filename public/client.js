@@ -76,6 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           err("Invalid command: /msg [user] [message]");
         }
+      } else if (fields[0].substring(1) == "gamemode") {
+        err("This is not minecraft lol")
       } else if (fields[0].substring(1) == "s") {
         if (fields[1]) {
           const data = { username, message };
