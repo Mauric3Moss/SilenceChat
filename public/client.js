@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         log("STAFF ONLY COMMANDS:");
         log("/update [title] - Forces all users to update");
         log("/log [message] - Logs a system message to all users");
+        log("/restart - Restarts chat servers")
         log("--------------------------------------------------------------");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
@@ -84,6 +85,17 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = { username, message };
           socket.emit("command", data);
           input.value = message
+        } else {
+          err("You don't have permission to run this command.");
+        }
+      } else if (fields[0].substring(1) == "restart") {
+        if (admin) {
+          if (fields[1] == "confirm") {
+            const data = { username, message };
+          socket.emit("command", data);
+          } else {
+            err("Please run /restart confirm to confirm server restart.")
+          }
         } else {
           err("You don't have permission to run this command.");
         }
@@ -186,6 +198,12 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "log") {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       log(msg_message.replaceAll(",", " "));
+    } else if (fields[0].substring(1) == "restart") {
+      err("<h1>SERVERS RESTARTING</h1>")
+      err("Please wait, and then reload the page.")
+      input.disabled = true;
+      input.placeholder = "Servers Restarting...";
+      socket.disconnect();
     }
   });
 
