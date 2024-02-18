@@ -27,6 +27,10 @@
   --color-buttons: #bb00ff; /* Button colors */
 }
 
+* {
+  transition: 1s;
+}
+
 body {
   text-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
     rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
@@ -107,7 +111,6 @@ button:hover {
 }
 
 #user-count {
-  background-color: black;
   color: white;
   top: 0;
   right: 0;
