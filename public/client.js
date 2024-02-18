@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   var username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
-    "<br><h2>Welcome to Vortex Chat!</h2><br>Please be follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+    "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
   );
 
   document.addEventListener("visibilitychange", (event) => {
@@ -60,7 +60,9 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/help - Opens help menu");
         log("/msg [user] [message] - Send a private message to another user");
         log("/s [message] - Send a message to all online staff");
+        log("/clear - Clears chat history for ONLY you");
         log("STAFF ONLY COMMANDS:");
+        log("/clearall - Clears chat history for everyone");
         log("/update [title] - Forces all users to update");
         log("/log [message] - Logs a system message to all users");
         log("/restart - Restarts chat servers");
@@ -79,6 +81,19 @@ document.addEventListener("DOMContentLoaded", () => {
           socket.emit("command", data);
         } else {
           err("Invalid command: /s [message]");
+        }
+      } else if (fields[0].substring(1) == "clear") {
+        document.getElementById("messages").innerHTML = "";
+        log(
+          "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+        );
+        log("Chat successfully cleared!");
+      } else if (fields[0].substring(1) == "clearall") {
+        if (admin) {
+          const data = { username, message };
+          socket.emit("command", data);
+        } else {
+          err("You don't have permission to run this command.");
         }
       } else if (fields[0].substring(1) == "update") {
         if (admin) {
@@ -210,6 +225,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "log") {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       log(msg_message.replaceAll(",", " "));
+    } else if (fields[0].substring(1) == "clearall") {
+      
     } else if (fields[0].substring(1) == "restart") {
       err("<h1>SERVERS RESTARTING</h1>");
       input.disabled = true;
