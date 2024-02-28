@@ -17,19 +17,19 @@
     </form>
     <div id="user-count">Users online: 0</div>
     <div id="user-usernames"></div>
+    <span class="glitch">DEV</span>
   </body>
   <script>
     update()
     
     function update() {
-      alert()
-      document.getElementById("glitch").innerHTML = randomString();
-      setTimeout(update, 50);
+      document.getElementsByClassName("glitch").innerHTML = randomString(10)
+      setTimeout(update, 1);
     }
     
   function randomString(length) {
     let result = '';
-    const characters = '%$#@?/_+=~';
+    const characters = '!<>-_\\/[]{}—=+*^?#_〠ൠᴥ∰ጃ෴ᅘ༽໒✺';
     const charactersLength = characters.length;
     let counter = 0;
     while (counter < length) {

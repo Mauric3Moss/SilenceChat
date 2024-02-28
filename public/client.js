@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
     admin = true;
-    username = `<span style="color: #000000" id="glitch">[DEVELOPER]</span>`;
+    username = `<span style="color: #000000"><span id="glitch">DEV</span></span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
