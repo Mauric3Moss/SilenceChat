@@ -46,9 +46,33 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   setTimeout(function() {
-  if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
+  if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3b3c751e4c") {
     admin = true;
-    username = `<span style="color: #00ff00">[DEVELOPER] EviclyBoss</span>`;
+    username = `<span style="color: #555555">[GOD SILVER] Spencer</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
+  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
+    admin = true;
+    username = `<span style="color: #000000" id="glitch">[DEVELOPER]</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
+  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6c3ef66e1461f3bdc751e4c") {
+    admin = true;
+    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
+  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477538d047c6caef66e1461f3bdc751e4c") {
+    admin = true;
+    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
+  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
+    admin = true;
+    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
@@ -77,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/msg [user] [message] - Send a private message to another user");
         log("/s [message] - Send a message to all online staff");
         log("/clear - Clears chat history for ONLY you");
-        log("/darkmode - Your welcome :)")
         log("STAFF ONLY COMMANDS:");
         log("/clearall - Clears chat history for everyone");
         log("/update [title] - Forces all users to update");
@@ -107,12 +130,6 @@ document.addEventListener("DOMContentLoaded", () => {
           "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
         );
         log("Chat successfully cleared!");
-      } else if (fields[0].substring(1) == "darkmode") {
-        log("Darkmode enabled (your welcome)")
-        document.getElementById("body").style.backgroundColor = "#000000"
-        document.getElementsByTagName("body").style.color = "#ffffff"
-        document.getElementsByTagName("ul").style.color = "#ffffff"
-        document.getElementsByTagName("li").style.color = "#ffffff"
       } else if (fields[0].substring(1) == "clearall") {
         if (admin) {
           const data = { username, message };
