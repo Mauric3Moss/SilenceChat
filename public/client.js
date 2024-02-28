@@ -52,6 +52,21 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
+  } else if (hashResult == "fa3d9bdba514e8de0db6641f834a33b4e2c544fea5e60b5b5d7fd050aefc4620") {
+    admin = true;
+    username = `<span style="color: white; text-shadow:
+    #ffb700 0px 0px 200px, #ffb700 0px 0px 100px,
+    #ffb700 0px 0px 80px, #ffb700 0px 0px 60px,
+    #ffb700 0px 0px 50px, #ffb700 0px 0px 40px,
+    #ffb700 0px 0px 30px, #ffb700 0px 0px 24px,
+    #ffb700 0px 0px 18px, #ffb700 0px 0px 16px,
+    #ffb700 0px 0px 14px, #ffb700 0px 0px 12px,
+    #ffb700 0px 0px 10px, #ffb700 0px 0px 8px,
+    #ffb700 0px 0px 6px, #ffb700 0px 0px 4px,
+    #ffb700 0px 0px 2px;">DEVINE EXPO</span>`;
+    setTimeout(function () {
+      socket.emit("username", username);
+    }, 1000);
   } else if (hashResult == "557096afc07e212a839444fde0a15c4fada4d1aabe168e5109cfdedbd92f7f90") {
     admin = true;
     username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
