@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   var username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
-    "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src='https://www.expomarkers.com/on/demandware.static/Sites-expo-Site/-/default/dw7023cd62/images/brand-logo.png'><br>"
+    "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src=''><br>"
   );
   
   makehash(username)
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(function() {
   if (hashResult == "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c") {
     admin = true;
-    username = `<span style="color: #b8a6bd">[GOD SILVER] Spencer M.</span>`;
+    username = `<span style="color: #a000cc">[GOD SILVER] Spencer M.</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   } else if (hashResult == "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5") {
     admin = true;
-    username = `<span style="color: #a000cc">[HIGH PRIEST] Abbot B.</span>`;
+    username = `<span style="color: #0a7d0c">[HIGH PRIEST] Abbot B.</span>`;
     //!LuvBacon
     setTimeout(function () {
       socket.emit("username", username);
