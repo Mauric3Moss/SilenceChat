@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   var username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
-    "<br><h2>Welcome to Expo Chat!</h2><br>Don't Ask...<br><br><img width='100px' src='https://www.expomarkers.com/on/demandware.static/Sites-expo-Site/-/default/dw7023cd62/images/brand-logo.png'><br>"
+    "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src='https://www.expomarkers.com/on/demandware.static/Sites-expo-Site/-/default/dw7023cd62/images/brand-logo.png'><br>"
   );
   
   makehash(username)
@@ -46,10 +46,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   setTimeout(function() {
-  alert(hashResult)
   if (hashResult == "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c") {
     admin = true;
-    username = `<span style="color: #555555">[GOD SILVER] Spencer</span>`;
+    username = `<span style="color: #b8a6bd">[GOD SILVER] Spencer M.</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
@@ -58,25 +57,14 @@ document.addEventListener("DOMContentLoaded", () => {
     username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
     rgba(0, 0, 0, 1) 0px 0px 43px, rgba(0, 0, 0, 1) 0px 0px 33px,
     rgba(0, 0, 0, 1) 0px 0px 23px, rgba(0, 0, 0, 1) 0px 0px 13px,
-    rgba(0, 0, 0, 1) 0px 0px 3px;"><span class="glitch">DEV</span></span>`;
+    rgba(0, 0, 0, 1) 0px 0px 3px;"><span class="glitch">UNKNOWN</span></span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
-  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6c3ef66e1461f3bdc751e4c") {
+  } else if (hashResult == "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5") {
     admin = true;
-    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477538d047c6caef66e1461f3bdc751e4c") {
-    admin = true;
-    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
-    admin = true;
-    username = `<span style="color: #00ff00">[DEVELOPER] Evan</span>`;
+    username = `<span style="color: #a000cc">[HIGH PRIEST] Abbot B.</span>`;
+    //!LuvBacon
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
