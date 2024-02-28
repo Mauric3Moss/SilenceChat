@@ -46,15 +46,16 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   setTimeout(function() {
-    alert(hashResult)
   if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
     admin = true;
-    username = `<span style="color: red;">[ADMIN] EviclyBoss</span>`;
+    username = `<span style="color: #00ff00">[DEVELOPER] EviclyBoss</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
-  } else {
+  } else if (username !== "null") {
     socket.emit("username", username);
+  } else {
+    socket.disconnect();
   }
 }, 50);
 
@@ -298,10 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     li.style.textAlign = "center";
     li.innerHTML =
       `
-      <span style="text-shadow: rgba(255, 0, 0, 1) 0px 0px 43px,
-    rgba(255, 0, 0, 1) 0px 0px 43px, rgba(255, 0, 0, 1) 0px 0px 33px,
-    rgba(255, 0, 0, 1) 0px 0px 23px, rgba(255, 0, 0, 1) 0px 0px 13px,
-    rgba(255, 0, 0, 1) 0px 0px 3px;">
+      <span style="color: #ff0000">
       ` +
       msg +
       `</span>`;
@@ -314,10 +312,7 @@ document.addEventListener("DOMContentLoaded", () => {
     li.style.textAlign = "center";
     li.innerHTML =
       `
-      <span style="text-shadow: rgba(0, 255, 0, 1) 0px 0px 43px,
-    rgba(0, 255, 0, 1) 0px 0px 43px, rgba(0, 255, 0, 1) 0px 0px 33px,
-    rgba(0, 255, 0, 1) 0px 0px 23px, rgba(0, 255, 0, 1) 0px 0px 13px,
-    rgba(0, 255, 0, 1) 0px 0px 3px;">
+      <span style="color: #00ff00">
       ` +
       msg +
       `</span>`;
