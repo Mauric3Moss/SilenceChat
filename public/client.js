@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const socket = io();
-
+  
+   var hashResult;
   var admin = false;
   var newMsg = 0;
   var focus = true;
@@ -14,34 +15,48 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   var username = strip(prompt("Please enter your username:")) || "Anonymous";
   log(
-    "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+    "<br><h2>Welcome to Expo Chat!</h2><br>Don't Ask...<br><br><img width='100px' src='https://www.expomarkers.com/on/demandware.static/Sites-expo-Site/-/default/dw7023cd62/images/brand-logo.png'><br>"
   );
+  
+  makehash(username)
 
   document.addEventListener("visibilitychange", (event) => {
     if (document.visibilityState == "visible") {
-      document.title = "VortexOS Chat";
+      document.title = "Expo Chat";
       focus = true;
       newMsg = 0;
     } else {
       if (newMsg > 0) {
-        document.title = "(" + newMsg + ") VortexOS Chat";
+        document.title = "(" + newMsg + ") Expo Chat";
         focus = false;
       }
     }
   });
 
-  if (username == "EviclyBoss") {
+      async function makehash(str) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(str);
+        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const hashHex = hashArray
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+        hashResult = hashHex;
+      }
+  
+  
+  setTimeout(function() {
+    alert(hashResult)
+  if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
     admin = true;
-    username = `<span style="text-shadow: rgba(255, 0, 0, 1) 0px 0px 43px,
-    rgba(255, 0, 0, 1) 0px 0px 43px, rgba(255, 0, 0, 1) 0px 0px 33px,
-    rgba(255, 0, 0, 1) 0px 0px 23px, rgba(255, 0, 0, 1) 0px 0px 13px,
-    rgba(255, 0, 0, 1) 0px 0px 3px;">[ADMIN] EviclyBoss</span>`;
+    username = `<span style="color: red;">[ADMIN] EviclyBoss</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
   } else {
     socket.emit("username", username);
   }
+}, 50);
 
   // Handle form submission
   form.addEventListener("submit", (e) => {
