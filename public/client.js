@@ -77,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/msg [user] [message] - Send a private message to another user");
         log("/s [message] - Send a message to all online staff");
         log("/clear - Clears chat history for ONLY you");
-        log("/lightmode - AAA MY EYES")
+        log("/darkmode - Your welcome :)")
         log("STAFF ONLY COMMANDS:");
         log("/clearall - Clears chat history for everyone");
         log("/update [title] - Forces all users to update");
@@ -107,9 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
           "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
         );
         log("Chat successfully cleared!");
-      } else if (fields[0].substring(1) == "lightmode") {
-        log("Lightmode enabled (why did you do this)")
-        document.getElementById("body").style.backgroundColor = "#ffffff"
+      } else if (fields[0].substring(1) == "darkmode") {
+        log("Darkmode enabled (your welcome)")
+        document.getElementById("body").style.backgroundColor = "#000000"
+        document.getElementsByTagName("body").style.color = "#ffffff"
+        document.getElementsByTagName("ul").style.color = "#ffffff"
+        document.getElementsByTagName("li").style.color = "#ffffff"
       } else if (fields[0].substring(1) == "clearall") {
         if (admin) {
           const data = { username, message };
