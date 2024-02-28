@@ -1,43 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Geo&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500&display=swap");
-/* A set of default style */
-:root {
-  text-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
-    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
-    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
-    rgba(187, 0, 255, 1) 0px 0px 3px;
-  /* Generic sizing for the page */
-  --wrapper-height: 75vh;
-  --avatar-max-width: 140px;
-
-  /* Fonts for different elements */
-  --font-family: "Fredoka";
-  --font-family-header: "Fredoka";
-  --font-family-list: sans-serif;
-
-  /* Colors you'll see cascade through the elements */
-
-  /* To set your own use custom-theme.css with `custom-theme` in settings.json `theme` property */
-  --color-bg: #000000; /* Used for the page body background */
-  --color-bg-alt: #bb00ff; /* Used for social icons on hover */
-  --color-text-main: #ffffff; /* List text ann social icons on hover */
-  --color-primary: #bb00ff; /* Headers and borders */
-  --color-forms: #bb00ff; /* Form borders and highlights */
-  --color-forms-focus: #bb00ff; /* Form borders and highlights */
-  --color-buttons: #bb00ff; /* Button colors */
-}
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 
 * {
   transition: 1s;
 }
 
 body {
-  text-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
-    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
-    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
-    rgba(187, 0, 255, 1) 0px 0px 3px;
-  font-family: var(--font-family);
-  background-color: var(--color-bg);
+  font-family: "Permanent Marker", cursive;
+  background-color: #ffffff;
   margin: 0;
 }
 
@@ -63,16 +32,17 @@ ul {
 li {
   word-break: break-all;
   margin-bottom: 10px;
-  color: white;
+  color: black;
   animation: slideInRight 1s cubic-bezier(0.33, 1, 0.68, 1) 0s 1 normal forwards;
 }
 
 form {
+  font-family: "Permanent Marker", cursive;
   display: flex;
   position: absolute;
   bottom: 5px;
-  background-color: black;
-  color: white;
+  background-color: white;
+  color: black;
   width: 50%;
   border-radius: 10px;
   margin-right: -50%;
@@ -81,37 +51,25 @@ form {
 }
 
 #chat-input {
+  font-family: "Permanent Marker", cursive;
+  border: 2px solid black;
   flex-grow: 1;
   padding: 5px;
-  border: 2px solid var(--color-forms);
   border-radius: 5px;
-  font-family: var(--font-family);
-  color: var(--color-primary);
+  color: black;
 }
 
 button {
-  border: 2px solid var(--color-forms);
+  font-family: "Permanent Marker", cursive;
+  border: 2px solid black;
   border-radius: 5px;
   transition: 1s;
-  font-family: var(--font-family-header);
-  color: var(--color-text-main);
-  background: var(--color-buttons);
-}
-button:hover {
-  border: 2px solid var(--color-forms);
-  border-radius: 5px;
-  transition: 1s;
-  font-family: var(--font-family-header);
-  color: var(--color-text-main);
-  background: var(--color-buttons);
-  box-shadow: rgba(187, 0, 255, 1) 0px 0px 43px,
-    rgba(187, 0, 255, 1) 0px 0px 43px, rgba(187, 0, 255, 1) 0px 0px 33px,
-    rgba(187, 0, 255, 1) 0px 0px 23px, rgba(187, 0, 255, 1) 0px 0px 13px,
-    rgba(187, 0, 255, 1) 0px 0px 3px;
+  color: black;
+  background: white;
 }
 
 #user-count {
-  color: white;
+  color: black;
   top: 0;
   right: 0;
   position: absolute;
@@ -120,7 +78,7 @@ button:hover {
 }
 
 #user-usernames {
-  color: white;
+  color: black;
   top: 37px;
   right: 0;
   position: absolute;
@@ -151,15 +109,6 @@ button:hover {
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
   background-color: transparent;
-}
-
-::selection {
-  background-color: white;
-  color: black;
-}
-
-input:focus {
-  outline: 0;
 }
 
 @keyframes slideInRight {
