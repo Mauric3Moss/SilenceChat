@@ -46,15 +46,19 @@ document.addEventListener("DOMContentLoaded", () => {
   
   
   setTimeout(function() {
-  if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3b3c751e4c") {
+  alert(hashResult)
+  if (hashResult == "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c") {
     admin = true;
     username = `<span style="color: #555555">[GOD SILVER] Spencer</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
-  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
+  } else if (hashResult == "557096afc07e212a839444fde0a15c4fada4d1aabe168e5109cfdedbd92f7f90") {
     admin = true;
-    username = `<span style="color: #000000"><span id="glitch">DEV</span></span>`;
+    username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
+    rgba(0, 0, 0, 1) 0px 0px 43px, rgba(0, 0, 0, 1) 0px 0px 33px,
+    rgba(0, 0, 0, 1) 0px 0px 23px, rgba(0, 0, 0, 1) 0px 0px 13px,
+    rgba(0, 0, 0, 1) 0px 0px 3px;"><span class="glitch">DEV</span></span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
