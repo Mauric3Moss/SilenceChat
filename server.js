@@ -78,11 +78,15 @@ io.on("connection", (socket) => {
   });
 
   // Handle disconnections
-  socket.on("disconnect", (username) => {
-    console.log(connectedUsersNames[connectedUsersNames.length - 1] + " disconnected.");
-    io.emit("disconnection", connectedUsersNames[connectedUsersNames.length - 1])
+  socket.on("left", (username) => {
+    console.log(username + " disconnected.");
+    
+    io.emit("disconnection", username)
     connectedUsers--; // Decrement the number of connected users
-    connectedUsersNames.splice(connectedUsers, 1)
+    const index = connectedUsersNames.indexOf(username);
+    if (index > -1) { // only splice array when item is found
+    connectedUsersNames.splice(index, 1); // 2nd parameter means remove one item only
+   }
     
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);
