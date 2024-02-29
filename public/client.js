@@ -430,8 +430,6 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("username", (usernames) => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
-    div.style.opacity = 0
-    div.style.transform = "translateX(250px)"
     for (let i = 0; i < usernames.length; i++) {
       div.innerHTML += `${usernames[i]}<br>`;
     }
