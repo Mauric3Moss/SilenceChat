@@ -9,6 +9,7 @@ app.use(express.static("public"));
 
 let connectedUsers = 0; // Variable to track the number of connected users
 let connectedUsersNames = [];
+let connectedUsersIDs = [];
 
 // Handle socket.io connections
 io.on("connection", (socket) => {
@@ -22,6 +23,7 @@ io.on("connection", (socket) => {
   socket.on("username", (usernames) => {
     console.log(usernames + " connected.");
     io.emit("connection", usernames)
+    connectedUsersIDs.push(socket.id);
     connectedUsersNames.push(usernames);
     // for(let i = 0; i < connectedUsersNames.length; i++) {
     //   if(connectedUsersNames[i].includes("--")) {
@@ -78,7 +80,9 @@ io.on("connection", (socket) => {
   });
 
   // Handle disconnections
-  socket.on("left", (username) => {
+  socket.on("disconnect", () => {
+    const username = connectedUsersNames.at(connectedUsersIDs.indexOf(socket.id));
+    
     console.log(username + " disconnected.");
     
     io.emit("disconnection", username)

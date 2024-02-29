@@ -412,7 +412,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   socket.on("disconnect", () => {
-    socket.emit("left", username)
     err("You disconnected from the server.");
     input.disabled = true;
     input.placeholder = "Not connected to server. Try reloading the page.";
