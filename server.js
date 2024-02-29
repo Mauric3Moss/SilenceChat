@@ -21,7 +21,7 @@ io.on("connection", (socket) => {
   io.emit("user count", connectedUsers);
   
   socket.on("username", (usernames) => {
-    console.log(usernames + " connected.");
+    console.log(usernames + " " + socket.id + " connected.");
     io.emit("connection", usernames)
     connectedUsersIDs.push(socket.id);
     connectedUsersNames.push(usernames);
@@ -82,19 +82,17 @@ io.on("connection", (socket) => {
   // Handle disconnections
   socket.on("disconnect", () => {
     const userIndex = connectedUsersIDs.indexOf(socket.id);
-    
-    if (userIndex > -1) {
-      const username = connectedUsersNames[userIndex]
-    console.log(username + " disconnected.");
+    const username = connectedUsersNames[connectedUsersIDs.indexOf(socket.id)]
+    console.log(username + " " + socket.id + " disconnected.");
     
     io.emit("disconnection", username)
     connectedUsers--; // Decrement the number of connected users
     connectedUsersNames.splice(userIndex, 1); // 2nd parameter means remove one item only
+    connectedUsersIDs.splice(userIndex, 1);
     
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);
     io.emit("username", connectedUsersNames)
-    }
   });
 });
 
