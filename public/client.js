@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   var newMsg = 0;
   var focus = true;
   var username;
+  var usersOnline
+  var lastMessage
 
   const form = document.getElementById("chat-form");
   const input = document.getElementById("chat-input");
@@ -221,9 +223,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     } else {
       if (message !== "") {
-        const data = { username, message }; // Include the username in the message data
+        if (message == lastMessage && admin == false) {
+          err("Don't say the same thing twice.")
+          input.value = "";
+        } else {
+          const data = { username, message }; // Include the username in the message data
         socket.emit("chat message", data); // Send the message to the server
         input.value = ""; // Clear the input field
+        lastMessage = message
+        }
       }
       if (admin == false) {
         input.disabled = true;
@@ -414,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Handle user count update
   socket.on("user count", (count) => {
     userCount.textContent = `Users online: ${count}`;
+    usersOnline = count
   });
 
   const userNames = document.getElementById("user-usernames");
@@ -431,13 +440,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " connected.");
+    log(usernames + " connected. " + usersOnline + " users online.");
   });
   socket.on("disconnection", (usernames) => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " disconnected.");
+    log(usernames + " disconnected. " + usersOnline + " users online.");
   });
 
   socket.on("disconnect", () => {
