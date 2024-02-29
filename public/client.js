@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
       username = `<span style="color: #ffffff; text-shadow:
     #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
     #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
-    #a000cc 0px 0px 4px;">[GOD SILVER] Spencer M.</span>`;
+    #a000cc 0px 0px 4px;">Spencer</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
@@ -72,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     #ffb700 0px 0px 14px, #ffb700 0px 0px 12px,
     #ffb700 0px 0px 10px, #ffb700 0px 0px 8px,
     #ffb700 0px 0px 6px, #ffb700 0px 0px 4px,
-    #ffb700 0px 0px 2px;">DEVINE EXPO</span>`;
+    #ffb700 0px 0px 2px;">DEVINE_EXPO</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
       username = `<span style="color: #ffffff; text-shadow:
     #0a7d0c 0px 0px 40px, #0a7d0c 0px 0px 30px,
     #0a7d0c 0px 0px 20px, #0a7d0c 0px 0px 10px,
-    #0a7d0c 0px 0px 4px;">[HIGH PRIEST] Abbot B.</span>`;
+    #0a7d0c 0px 0px 4px;">Abbot</span>`;
       //!LuvBacon
       setTimeout(function () {
         socket.emit("username", username);
@@ -109,14 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
       username = `<span style="color: #ffffff; text-shadow:
     #00ff00 0px 0px 40px, #00ff00 0px 0px 30px,
     #00ff00 0px 0px 20px, #00ff00 0px 0px 10px,
-    #00ff00 0px 0px 4px;">Evan M.</span>`;
+    #00ff00 0px 0px 4px;">Evan</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
     } else if (username == "null" || username == "") {
-      username = "Unknown"
+      username = "Unknown";
       socket.emit("username", username);
     } else {
+      username = username.replaceAll(" ", "_")
+      username = username.replaceAll("/", "&#92;")
       socket.emit("username", username);
     }
   }, 50);
@@ -207,9 +209,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (admin) {
           if (fields[1]) {
             const data = { username, message };
-            socket.emit("kick", data);
+            socket.emit("command", data);
           } else {
-            err("Invalid command: /kick [user] [reason]")
+            err("Invalid command: /kick [user] [reason]");
           }
         } else {
           err("You don't have permission to run this command.");
@@ -319,8 +321,15 @@ document.addEventListener("DOMContentLoaded", () => {
       log(msg_message.replaceAll(",", " "));
     } else if (fields[0].substring(1) == "kick") {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 2)));
-      err(data.username + " kicked you.");
-      
+      if (strip(username) == fields[1]) {
+        err(data.username + " kicked you from the server.");
+        if (fields[2]) {
+          err("Reason: " + msg_message.replaceAll(",", " "));
+        }
+        socket.disconnect()
+      } else {
+        err(data.username + " kicked " + fields[1] + " from the server.");
+      }
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
