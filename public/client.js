@@ -13,7 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   input.focus();
 
   // Prompt for username when joining
-  var username = strip(prompt("Please enter your username:")) || "Anonymous";
+  if username
+  var username = strip(prompt("Please enter your username:"))
   log("<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>");
 
   makehash(username);
@@ -110,10 +111,8 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
-    } else if (username !== "null") {
-      socket.emit("username", username);
     } else {
-      socket.disconnect();
+      socket.emit("username", username);
     }
   }, 50);
 
