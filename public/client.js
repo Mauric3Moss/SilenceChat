@@ -48,7 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(function() {
   if (hashResult == "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c") {
     admin = true;
-    username = `<span style="color: #a000cc">[GOD SILVER] Spencer M.</span>`;
+    username = `<span style="color: #ffffff; text-shadow:
+    #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
+    #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
+    #a000cc 0px 0px 4px;">[GOD SILVER] Spencer M.</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
@@ -78,14 +81,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 1000);
   } else if (hashResult == "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5") {
     admin = true;
-    username = `<span style="color: #0a7d0c">[HIGH PRIEST] Abbot B.</span>`;
+    username = `<span style="color: #ffffff; text-shadow:
+    #0a7d0c 0px 0px 40px, #0a7d0c 0px 0px 30px,
+    #0a7d0c 0px 0px 20px, #0a7d0c 0px 0px 10px,
+    #0a7d0c 0px 0px 4px;">[HIGH PRIEST] Abbot B.</span>`;
     //!LuvBacon
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
   } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
     admin = true;
-    username = `<span style="color: #00ff00">Evan M.</span>`;
+    username = `<span style="color: #ffffff; text-shadow:
+    #00ff00 0px 0px 40px, #00ff00 0px 0px 30px,
+    #00ff00 0px 0px 20px, #00ff00 0px 0px 10px,
+    #00ff00 0px 0px 4px;">Evan M.</span>`;
     setTimeout(function () {
       socket.emit("username", username);
     }, 1000);
@@ -140,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
-          "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+          "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src=''><br>"
         );
         log("Chat successfully cleared!");
       } else if (fields[0].substring(1) == "clearall") {
