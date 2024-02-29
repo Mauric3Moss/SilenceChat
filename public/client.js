@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
-        "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+        "<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
       );
       log("Chat cleared by " + data.username);
     } else if (fields[0].substring(1) == "restart") {
@@ -430,6 +430,8 @@ document.addEventListener("DOMContentLoaded", () => {
   socket.on("username", (usernames) => {
     userNames.innerHTML = "";
     const div = document.createElement("div");
+    div.style.opacity = 0
+    div.style.transform = "translateX(250px)"
     for (let i = 0; i < usernames.length; i++) {
       div.innerHTML += `${usernames[i]}<br>`;
     }
@@ -446,7 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " disconnected. " + usersOnline + " users online.");
+    log(usernames + " disconnected. " + (usersOnline - 1) + " users online.");
   });
 
   socket.on("disconnect", () => {
