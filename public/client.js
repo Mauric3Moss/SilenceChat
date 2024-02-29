@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const socket = io();
-  
-   var hashResult;
+
+  var hashResult;
   var admin = false;
   var newMsg = 0;
   var focus = true;
@@ -14,11 +14,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Prompt for username when joining
   var username = strip(prompt("Please enter your username:")) || "Anonymous";
-  log(
-    "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src=''><br>"
-  );
-  
-  makehash(username)
+  log("<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>");
+
+  makehash(username);
 
   document.addEventListener("visibilitychange", (event) => {
     if (document.visibilityState == "visible") {
@@ -33,31 +31,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-      async function makehash(str) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(str);
-        const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
-        hashResult = hashHex;
-      }
-  
-  
-  setTimeout(function() {
-  if (hashResult == "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c") {
-    admin = true;
-    username = `<span style="color: #ffffff; text-shadow:
+  async function makehash(str) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(str);
+    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
+    hashResult = hashHex;
+  }
+
+  setTimeout(function () {
+    if (
+      hashResult ==
+      "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c"
+    ) {
+      admin = true;
+      username = `<span style="color: #ffffff; text-shadow:
     #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
     #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
     #a000cc 0px 0px 4px;">[GOD SILVER] Spencer M.</span>`;
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "fa3d9bdba514e8de0db6641f834a33b4e2c544fea5e60b5b5d7fd050aefc4620") {
-    admin = true;
-    username = `<span style="color: white; text-shadow:
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } else if (
+      hashResult ==
+      "fa3d9bdba514e8de0db6641f834a33b4e2c544fea5e60b5b5d7fd050aefc4620"
+    ) {
+      admin = true;
+      username = `<span style="color: white; text-shadow:
     #ffb700 0px 0px 200px, #ffb700 0px 0px 100px,
     #ffb700 0px 0px 80px, #ffb700 0px 0px 60px,
     #ffb700 0px 0px 50px, #ffb700 0px 0px 40px,
@@ -67,43 +70,52 @@ document.addEventListener("DOMContentLoaded", () => {
     #ffb700 0px 0px 10px, #ffb700 0px 0px 8px,
     #ffb700 0px 0px 6px, #ffb700 0px 0px 4px,
     #ffb700 0px 0px 2px;">DEVINE EXPO</span>`;
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "557096afc07e212a839444fde0a15c4fada4d1aabe168e5109cfdedbd92f7f90") {
-    admin = true;
-    username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } else if (
+      hashResult ==
+      "557096afc07e212a839444fde0a15c4fada4d1aabe168e5109cfdedbd92f7f90"
+    ) {
+      admin = true;
+      username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
     rgba(0, 0, 0, 1) 0px 0px 43px, rgba(0, 0, 0, 1) 0px 0px 33px,
     rgba(0, 0, 0, 1) 0px 0px 23px, rgba(0, 0, 0, 1) 0px 0px 13px,
     rgba(0, 0, 0, 1) 0px 0px 3px;"><span class="glitch">UNKNOWN</span></span>`;
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5") {
-    admin = true;
-    username = `<span style="color: #ffffff; text-shadow:
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } else if (
+      hashResult ==
+      "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5"
+    ) {
+      admin = true;
+      username = `<span style="color: #ffffff; text-shadow:
     #0a7d0c 0px 0px 40px, #0a7d0c 0px 0px 30px,
     #0a7d0c 0px 0px 20px, #0a7d0c 0px 0px 10px,
     #0a7d0c 0px 0px 4px;">[HIGH PRIEST] Abbot B.</span>`;
-    //!LuvBacon
-    setTimeout(function () {
-      socket.emit("username", username);
-    }, 1000);
-  } else if (hashResult == "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c") {
-    admin = true;
-    username = `<span style="color: #ffffff; text-shadow:
+      //!LuvBacon
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } else if (
+      hashResult ==
+      "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c"
+    ) {
+      admin = true;
+      username = `<span style="color: #ffffff; text-shadow:
     #00ff00 0px 0px 40px, #00ff00 0px 0px 30px,
     #00ff00 0px 0px 20px, #00ff00 0px 0px 10px,
     #00ff00 0px 0px 4px;">Evan M.</span>`;
-    setTimeout(function () {
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } else if (username !== "null") {
       socket.emit("username", username);
-    }, 1000);
-  } else if (username !== "null") {
-    socket.emit("username", username);
-  } else {
-    socket.disconnect();
-  }
-}, 50);
+    } else {
+      socket.disconnect();
+    }
+  }, 50);
 
   // Handle form submission
   form.addEventListener("submit", (e) => {
@@ -138,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
           err("Invalid command: /msg [user] [message]");
         }
       } else if (fields[0].substring(1) == "gamemode") {
-        err("This is not minecraft lol")
+        err("This is not minecraft lol");
       } else if (fields[0].substring(1) == "s") {
         if (fields[1]) {
           const data = { username, message };
@@ -149,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
-          "<br><h2>Welcome to Expo Chat!</h2><br><img width='100px' src=''><br>"
+          "<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
         );
         log("Chat successfully cleared!");
       } else if (fields[0].substring(1) == "clearall") {
@@ -291,10 +303,10 @@ document.addEventListener("DOMContentLoaded", () => {
       log(msg_message.replaceAll(",", " "));
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
-        log(
-          "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
-        );
-        log("Chat cleared by " + data.username);
+      log(
+        "<br><h2>Welcome to Vortex Chat!</h2><br>Please follow the rules, and listen to staff.<br><br><img width='100px' src='https://cdn.glitch.global/1a3a0754-fb95-452c-998d-cbc810ac0da7/Vortex_Transparent_Glow.png?v=1707864733476'><br>"
+      );
+      log("Chat cleared by " + data.username);
     } else if (fields[0].substring(1) == "restart") {
       err("<h1>SERVERS RESTARTING</h1>");
       input.disabled = true;
