@@ -83,7 +83,8 @@ io.on("connection", (socket) => {
   socket.on("disconnect", () => {
     const userIndex = connectedUsersIDs.indexOf(socket.id);
     
-    const username = connectedUsersNames[userIndex]
+    if (userIndex > -1) {
+      const username = connectedUsersNames[userIndex]
     console.log(username + " disconnected.");
     
     io.emit("disconnection", username)
@@ -93,6 +94,7 @@ io.on("connection", (socket) => {
     // Emit the updated count to all connected clients
     io.emit("user count", connectedUsers);
     io.emit("username", connectedUsersNames)
+    }
   });
 });
 
