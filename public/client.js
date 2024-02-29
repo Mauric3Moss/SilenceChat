@@ -116,23 +116,6 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (username == "null" || username == "") {
       username = "Unknown"
       socket.emit("username", username);
-    } else if (
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == "" ||
-      localStorage.getItem("UserID") == ""
-    ) {
-      err("Unable to connect:")
-      err("You have been banned!")
     } else {
       socket.emit("username", username);
     }
@@ -161,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/update [title] - Forces all users to update");
         log("/log [message] - Logs a system message to all users");
         log("/restart - Restarts chat servers");
+        log("/kick [user] [reason] - Kickes a user from the server");
         log("--------------------------------------------------------------");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
@@ -215,6 +199,17 @@ document.addEventListener("DOMContentLoaded", () => {
             socket.emit("restart");
           } else {
             err("Please run /restart confirm to confirm server restart.");
+          }
+        } else {
+          err("You don't have permission to run this command.");
+        }
+      } else if (fields[0].substring(1) == "kick") {
+        if (admin) {
+          if (fields[1]) {
+            const data = { username, message };
+            socket.emit("kick", data);
+          } else {
+            err("Invalid command: /kick [user] [reason]")
           }
         } else {
           err("You don't have permission to run this command.");
@@ -322,6 +317,10 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "log") {
       var msg_message = String(fields.slice(Math.max(fields.length - 100, 1)));
       log(msg_message.replaceAll(",", " "));
+    } else if (fields[0].substring(1) == "kick") {
+      var msg_message = String(fields.slice(Math.max(fields.length - 100, 2)));
+      err(data.username + " kicked you.");
+      
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
