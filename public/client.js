@@ -116,6 +116,23 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (username == "null" || username == "") {
       username = "Unknown"
       socket.emit("username", username);
+    } else if (
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == "" ||
+      localStorage.getItem("UserID") == ""
+    ) {
+      err("Unable to connect:")
+      err("You have been banned!")
     } else {
       socket.emit("username", username);
     }

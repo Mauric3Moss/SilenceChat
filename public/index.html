@@ -5,6 +5,11 @@
     <script src="/socket.io/socket.io.js"></script>
     <script src="/client.js"></script>
     <link rel="stylesheet" href="/style.css" />
+    <script src="https://unpkg.com/biri/dist/biri.js"></script>
+<script>
+  const uniqueId = await biri() // the returned ID will be unique per computer
+  localStorage.setItem("UserID", uniqueId);
+</script>
   </head>
   <body id="body">
     <ul id="messages"></ul>
