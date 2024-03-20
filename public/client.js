@@ -16,36 +16,25 @@ document.addEventListener("DOMContentLoaded", () => {
   input.focus();
 
   // Prompt for username when joining
-  username = strip(prompt("Please enter your username:"));
+  username = strip(prompt("userwast:"));
   log(
-    "<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+    "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
   );
-
-  makehash(username);
 
   document.addEventListener("visibilitychange", (event) => {
     if (document.visibilityState == "visible") {
-      document.title = "Expo Chat";
+      document.title = "Wastgog";
       focus = true;
       newMsg = 0;
     } else {
       if (newMsg > 0) {
-        document.title = "(" + newMsg + ") Expo Chat";
+        document.title = "(" + newMsg + ") Wastgog";
         focus = false;
       }
     }
   });
 
-  async function makehash(str) {
-    const encoder = new TextEncoder();
-    const data = encoder.encode(str);
-    const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    const hashHex = hashArray
-      .map((b) => b.toString(16).padStart(2, "0"))
-      .join("");
-    hashResult = hashHex;
-  }
+  
 
   setTimeout(function () {
     if (
@@ -170,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
-          "<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+          "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
         );
         log("Chat successfully cleared!");
       } else if (fields[0].substring(1) == "clearall") {
@@ -341,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
-        "<br><h2>Welcome to Expo Chat!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+        "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
       );
       log("Chat cleared by " + data.username);
     } else if (fields[0].substring(1) == "restart") {
