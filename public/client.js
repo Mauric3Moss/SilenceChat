@@ -38,73 +38,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   setTimeout(function () {
     if (
-      hashResult ==
-      "429eed8a91ceb669b31558987f3636df63851715704a081a072e51c51141fd7c"
+      username ==
+      "!wastmod"
     ) {
       admin = true;
       username = `<span style="color: #ffffff; text-shadow:
     #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
     #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
-    #a000cc 0px 0px 4px;">Spencer</span>`;
+    #a000cc 0px 0px 4px;">Wastmaster</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
-    } else if (
-      hashResult ==
-      "fa3d9bdba514e8de0db6641f834a33b4e2c544fea5e60b5b5d7fd050aefc4620"
-    ) {
-      admin = true;
-      username = `<span style="color: white; text-shadow:
-    #ffb700 0px 0px 200px, #ffb700 0px 0px 100px,
-    #ffb700 0px 0px 80px, #ffb700 0px 0px 60px,
-    #ffb700 0px 0px 50px, #ffb700 0px 0px 40px,
-    #ffb700 0px 0px 30px, #ffb700 0px 0px 24px,
-    #ffb700 0px 0px 18px, #ffb700 0px 0px 16px,
-    #ffb700 0px 0px 14px, #ffb700 0px 0px 12px,
-    #ffb700 0px 0px 10px, #ffb700 0px 0px 8px,
-    #ffb700 0px 0px 6px, #ffb700 0px 0px 4px,
-    #ffb700 0px 0px 2px;">DEVINE_EXPO</span>`;
-      setTimeout(function () {
-        socket.emit("username", username);
-      }, 1000);
-    } else if (
-      hashResult ==
-      "557096afc07e212a839444fde0a15c4fada4d1aabe168e5109cfdedbd92f7f90"
-    ) {
-      admin = true;
-      username = `<span style="text-shadow: rgba(0, 0, 0, 1) 0px 0px 43px,
-    rgba(0, 0, 0, 1) 0px 0px 43px, rgba(0, 0, 0, 1) 0px 0px 33px,
-    rgba(0, 0, 0, 1) 0px 0px 23px, rgba(0, 0, 0, 1) 0px 0px 13px,
-    rgba(0, 0, 0, 1) 0px 0px 3px;"><span class="glitch">UNKNOWN</span></span>`;
-      setTimeout(function () {
-        socket.emit("username", username);
-      }, 1000);
-    } else if (
-      hashResult ==
-      "e8e1ec7d37df42bceef78aceff6c0e6f3a733710f8e7de3846f0691b0bf532b5"
+    } 
+    
+    else if (
+      username ==
+      "!wastgod"
     ) {
       admin = true;
       username = `<span style="color: #ffffff; text-shadow:
-    #0a7d0c 0px 0px 40px, #0a7d0c 0px 0px 30px,
-    #0a7d0c 0px 0px 20px, #0a7d0c 0px 0px 10px,
-    #0a7d0c 0px 0px 4px;">Abbot</span>`;
-      //!LuvBacon
+    #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
+    #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
+    #a000cc 0px 0px 4px;">Wastgod</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
-    } else if (
-      hashResult ==
-      "7e57d90cb836272affc9f6e2923678477528d047c6caef66e1461f3bdc751e4c"
-    ) {
-      admin = true;
-      username = `<span style="color: #ffffff; text-shadow:
-    #00ff00 0px 0px 40px, #00ff00 0px 0px 30px,
-    #00ff00 0px 0px 20px, #00ff00 0px 0px 10px,
-    #00ff00 0px 0px 4px;">Evan</span>`;
-      setTimeout(function () {
-        socket.emit("username", username);
-      }, 1000);
-    } else if (username == "null" || username == "") {
+    } 
+    
+    else if (username == "null" || username == "") {
       username = "Unknown";
       socket.emit("username", username);
     } else {
