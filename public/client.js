@@ -87,34 +87,24 @@ document.addEventListener("DOMContentLoaded", () => {
       var fields = message.split(" ");
       if (fields[0].substring(1) == "help") {
         log("<br>");
-        log("HELP MENU");
-        log("--------------------------------------------------------------");
-        log("/help - Opens help menu");
-        log("/msg [user] [message] - Send a private message to another user");
-        log("/s [message] - Send a message to all online staff");
-        log("/clear - Clears chat history for ONLY you");
-        log("STAFF ONLY COMMANDS:");
-        log("/clearall - Clears chat history for everyone");
-        log("/update [title] - Forces all users to update");
-        log("/log [message] - Logs a system message to all users");
-        log("/restart - Restarts chat servers");
-        log("/kick [user] [reason] - Kickes a user from the server");
-        log("--------------------------------------------------------------");
+        log("/help | you need help");
+        log("/msg [user] [message] | sends a private thingy to another wastgog");
+        log("/clear - clears chat history, but not for other wastgogs. only you");
+        log("RESERVED FOR THE WAST GODS");
+        log("/clearall - clears chat history for every wastgog");
+        log("/update [title] - forces all wastgogs to update");
+        log("/log [message] - makes center big thing to all wastgogs");
+        log("/restart - restarts all thingys");
+        log("/kick [user] [reason] - kickes a poor wastgog from the thingy");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("Invalid command: /msg [user] [message]");
+          err("Invalid command: /msg [wastgog] [thingy]");
         }
-      } else if (fields[0].substring(1) == "gamemode") {
-        err("This is not minecraft lol");
-      } else if (fields[0].substring(1) == "s") {
-        if (fields[1]) {
-          const data = { username, message };
-          socket.emit("command", data);
-        } else {
+      } else {
           err("Invalid command: /s [message]");
         }
       } else if (fields[0].substring(1) == "clear") {
@@ -316,12 +306,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   socket.on("blocked message", (data) => {
     if (data.username == username) {
-      err("Swearing is not allowed!");
+      err("thats not very wasty");
     } else if (admin == true) {
       err(
         "'" +
           data.username +
-          "' just sent a message that triggered our profanity filter!"
+          "' just sent a message that not very wasty"
       );
       err('"' + data.message + '"');
     }
@@ -371,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle user count update
   socket.on("user count", (count) => {
-    userCount.textContent = `Users online: ${count}`;
+    userCount.textContent = `Wastgogs online: ${count}`;
     usersOnline = count
   });
 
@@ -390,19 +380,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " connected. " + usersOnline + " users online.");
+    log(usernames + " connected. " + usersOnline + " wastgogs online.");
   });
   socket.on("disconnection", (usernames) => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " disconnected. " + (usersOnline - 1) + " users online.");
+    log(usernames + " disconnected. " + (usersOnline - 1) + " wastgogs online.");
   });
 
   socket.on("disconnect", () => {
-    err("You disconnected from the server.");
+    err("whoops! no wast D:");
     input.disabled = true;
-    input.placeholder = "Not connected to server. Try reloading the page.";
+    input.placeholder = "no wast. sad :(";
     socket.disconnect();
   });
 });
