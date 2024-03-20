@@ -103,11 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
           socket.emit("command", data);
         } else {
           err("Invalid command: /msg [wastgog] [thingy]");
-        }
-      } else {
-          err("Invalid command: /s [message]");
-        }
-      } else if (fields[0].substring(1) == "clear") {
+        } } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
           "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
@@ -118,14 +114,14 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("You don't have permission to run this command.");
+          err("you are not a wast god");
         }
       } else if (fields[0].substring(1) == "update") {
         if (admin) {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("You don't have permission to run this command.");
+          err("you are not a wast god");
         }
       } else if (fields[0].substring(1) == "log") {
         if (admin) {
@@ -133,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
           socket.emit("command", data);
           input.value = message;
         } else {
-          err("You don't have permission to run this command.");
+          err("you are not a wast god");
         }
       } else if (fields[0].substring(1) == "restart") {
         if (admin) {
@@ -145,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
             err("Please run /restart confirm to confirm server restart.");
           }
         } else {
-          err("You don't have permission to run this command.");
+          err("you are not a wast god");
         }
       } else if (fields[0].substring(1) == "kick") {
         if (admin) {
@@ -156,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
             err("Invalid command: /kick [user] [reason]");
           }
         } else {
-          err("You don't have permission to run this command.");
+          err("you are not a wast god");
         }
       } else {
         err("Invalid command: Type /help for help.");
@@ -287,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "restart") {
       err("<h1>SERVERS RESTARTING</h1>");
       input.disabled = true;
-      input.placeholder = "Servers Restarting...";
+      input.placeholder = "thingy is restarting...";
       socket.disconnect();
     }
   });

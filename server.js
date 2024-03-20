@@ -117,3 +117,5 @@ http.listen(PORT, () => {
 
 //   return shuffledString;
 // }
+
+var koda = process.env.Kodis

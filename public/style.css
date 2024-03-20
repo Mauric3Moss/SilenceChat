@@ -10,7 +10,7 @@
 
 body {
   font-family: monospace;
-  background-color: grey;
+  background-color: #595071;
   margin: 0;
 }
 
@@ -45,7 +45,7 @@ form {
   display: flex;
   position: absolute;
   bottom: 5px;
-  background-color: grey;
+  background-color: #595071;
   color: white;
   width: 50%;
   border-radius: 10px;
@@ -61,7 +61,7 @@ form {
   padding: 5px;
   border-radius: 5px;
   color: white;
-  background-color: grey;
+  background-color: #595071;
 }
 
 button {
@@ -70,7 +70,7 @@ button {
   border-radius: 5px;
   transition: 1s;
   color: white;
-  background: grey;
+  background: #595071;
 }
 
 #user-count {
