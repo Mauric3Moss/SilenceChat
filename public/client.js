@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Prompt for username when joining
   username = strip(prompt("userwast:"));
   log(
-    "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+    "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
   );
 
   document.addEventListener("visibilitychange", (event) => {
@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
-          "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+          "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
         );
         log("Chat successfully cleared!");
       } else if (fields[0].substring(1) == "clearall") {
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
-        "<br><h2>Welcome to Wastgog!</h2><br><p>Run '/help' for help.<br><img width='100px' src=''><br>"
+        "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
       );
       log("Chat cleared by " + data.username);
     } else if (fields[0].substring(1) == "restart") {
