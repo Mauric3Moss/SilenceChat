@@ -16,19 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
   input.focus();
 
   // Prompt for username when joining
-  username = strip(prompt("userwast:"));
+  username = strip(prompt("username:"));
   log(
-    "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
+    "<br><h2>Welcome to Silence!</h2><br><p>do /help for help<br><img width='100px' src=''><br>"
   );
 
   document.addEventListener("visibilitychange", (event) => {
     if (document.visibilityState == "visible") {
-      document.title = "Wastgog";
+      document.title = "Silence";
       focus = true;
       newMsg = 0;
     } else {
       if (newMsg > 0) {
-        document.title = "(" + newMsg + ") Wastgog";
+        document.title = "(" + newMsg + ") Silence";
         focus = false;
       }
     }
@@ -39,13 +39,13 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(function () {
     if (
       username ==
-      "!wastmod"
+      "M0ss_"
     ) {
       admin = true;
       username = `<span style="color: #ffffff; text-shadow:
     #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
     #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
-    #a000cc 0px 0px 4px;">Wastmaster</span>`;
+    #a000cc 0px 0px 4px;">@localhost</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
@@ -53,13 +53,13 @@ document.addEventListener("DOMContentLoaded", () => {
     
     else if (
       username ==
-      "!wastgod"
+      "Maurice_M0ss"
     ) {
       admin = true;
       username = `<span style="color: #ffffff; text-shadow:
     #a000cc 0px 0px 40px, #a000cc 0px 0px 30px,
     #a000cc 0px 0px 20px, #a000cc 0px 0px 10px,
-    #a000cc 0px 0px 4px;">Wastgod</span>`;
+    #a000cc 0px 0px 4px;">@root</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
@@ -88,25 +88,25 @@ document.addEventListener("DOMContentLoaded", () => {
       if (fields[0].substring(1) == "help") {
         log("<br>");
         log("/help | you need help");
-        log("/msg [user] [message] | sends a private thingy to another wastgog");
-        log("/clear - clears chat history, but not for other wastgogs. only you");
-        log("RESERVED FOR THE WAST GODS");
-        log("/clearall - clears chat history for every wastgog");
-        log("/update [title] - forces all wastgogs to update");
-        log("/log [message] - makes center big thing to all wastgogs");
-        log("/restart - restarts all thingys");
-        log("/kick [user] [reason] - kickes a poor wastgog from the thingy");
+        log("/msg [user] [message] | sends a private message to another user");
+        log("/clear - clears chat history, but not for other users. only you");
+        log("Root Commands:");
+        log("/clearall - clears chat history for every user");
+        log("/update [title] - forces all users to update");
+        log("/log [message] - send system message");
+        log("/restart - restarts server");
+        log("/kick [user] [reason] - Force a user to disconnect");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("Invalid command: /msg [wastgog] [thingy]");
+          err("Invalid command: /msg [user] [message]");
         } } else if (fields[0].substring(1) == "clear") {
         document.getElementById("messages").innerHTML = "";
         log(
-          "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
+          "<br><h2>Welcome to Silence!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
         );
         log("Chat successfully cleared!");
       } else if (fields[0].substring(1) == "clearall") {
@@ -114,14 +114,14 @@ document.addEventListener("DOMContentLoaded", () => {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("you are not a wast god");
+          err("you do not have root permissions");
         }
       } else if (fields[0].substring(1) == "update") {
         if (admin) {
           const data = { username, message };
           socket.emit("command", data);
         } else {
-          err("you are not a wast god");
+          err("you do not have root permissions");
         }
       } else if (fields[0].substring(1) == "log") {
         if (admin) {
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
           socket.emit("command", data);
           input.value = message;
         } else {
-          err("you are not a wast god");
+          err("you do not have root permissions");
         }
       } else if (fields[0].substring(1) == "restart") {
         if (admin) {
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
             err("Please run /restart confirm to confirm server restart.");
           }
         } else {
-          err("you are not a wast god");
+          err("you do not have root permissions");
         }
       } else if (fields[0].substring(1) == "kick") {
         if (admin) {
@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
             err("Invalid command: /kick [user] [reason]");
           }
         } else {
-          err("you are not a wast god");
+          err("you do not have root permissions");
         }
       } else {
         err("Invalid command: Type /help for help.");
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (fields[0].substring(1) == "clearall") {
       document.getElementById("messages").innerHTML = "";
       log(
-        "<br><h2>Welcome to Wastgog!</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
+        "<br><h2>Welcome to Silence</h2><br><p>do /help for help :D<br><img width='100px' src=''><br>"
       );
       log("Chat cleared by " + data.username);
     } else if (fields[0].substring(1) == "restart") {
@@ -302,12 +302,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   socket.on("blocked message", (data) => {
     if (data.username == username) {
-      err("thats not very wasty");
+      err("Silence Fool!");
     } else if (admin == true) {
       err(
         "'" +
           data.username +
-          "' just sent a message that not very wasty"
+          "' just sent a message that not apropriate"
       );
       err('"' + data.message + '"');
     }
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Handle user count update
   socket.on("user count", (count) => {
-    userCount.textContent = `Wastgogs online: ${count}`;
+    userCount.textContent = `Users online: ${count}`;
     usersOnline = count
   });
 
@@ -376,19 +376,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " connected. " + usersOnline + " wastgogs online.");
+    log(usernames + " connected. " + usersOnline + " Users online.");
   });
   socket.on("disconnection", (usernames) => {
     if (focus == false) {
       newMsg++;
     }
-    log(usernames + " disconnected. " + (usersOnline - 1) + " wastgogs online.");
+    log(usernames + " disconnected. " + (usersOnline - 1) + " Users online.");
   });
 
   socket.on("disconnect", () => {
-    err("whoops! no wast D:");
+    err("whoops! no connect D:");
     input.disabled = true;
-    input.placeholder = "no wast. sad :(";
+    input.placeholder = "no work.";
     socket.disconnect();
   });
 });
