@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
       username = `<span style="color: #ffffff; text-shadow:
     #5C0000 0px 0px 40px, #5C0000 0px 0px 30px,
     #5C0000 0px 0px 20px, #5C0000 0px 0px 10px,
-    #5C0000 0px 0px 4px;">Gm@nchew</span>`;
+    #5C0000 0px 0px 4px;">gmanchew99</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);

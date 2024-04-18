@@ -1,4 +1,4 @@
-@import url('https://fonts.google.com/specimen/Sedan');
+@import url('https://fonts.google.com/specimen/Jersey+25');
 
 * {
   transition: 1s;
@@ -9,7 +9,7 @@
 }
 
 body {
-  font-family: monospace;
+  font-family: jersey 25;
   background-color: #134f5c;
   margin: 0;
 }
