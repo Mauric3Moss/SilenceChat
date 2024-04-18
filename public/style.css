@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sriracha&display=swap');
+@import url('https://fonts.google.com/specimen/Sedan');
 
 * {
   transition: 1s;
@@ -10,7 +10,7 @@
 
 body {
   font-family: monospace;
-  background-color: #680101;
+  background-color: #134f5c;
   margin: 0;
 }
 

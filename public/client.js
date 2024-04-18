@@ -65,6 +65,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 1000);
     } 
     
+    else if (
+      username ==
+      "Gm@nchew"
+    ) {
+      admin = true;
+      username = `<span style="color: #ffffff; text-shadow:
+    #5C0000 0px 0px 40px, #5C0000 0px 0px 30px,
+    #5C0000 0px 0px 20px, #5C0000 0px 0px 10px,
+    #5C0000 0px 0px 4px;">Gm@nchew</span>`;
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } 
+    
     else if (username == "null" || username == "") {
       username = "Unknown";
       socket.emit("username", username);
