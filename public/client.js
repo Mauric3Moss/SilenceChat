@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "Maurice_M0ss"
     ) {
       admin = true;
-      username = `<span style="color: #ffffff; text-shadow:
+      username = `<span style="color: #000000; text-shadow:
     #00FFCD 0px 0px 40px, #00FFCD 0px 0px 30px,
     #00FFCD 0px 0px 20px, #00FFCD 0px 0px 10px,
     #00FFCD 0px 0px 4px;">@root</span>`;
@@ -74,6 +74,19 @@ document.addEventListener("DOMContentLoaded", () => {
     #FF0000 0px 0px 40px, #FF0000 0px 0px 30px,
     #FF0000 0px 0px 20px, #FF0000 0px 0px 10px,
     #FF0000 0px 0px 4px;">gmanchew99</span>`;
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    } 
+    else if (
+      username ==
+      "WastGod!"
+    ) {
+      admin = true;
+      username = `<span style="color: #ffffff; text-shadow:
+    #FF0000 0px 0px 40px, #FF0000 0px 0px 30px,
+    #FF0000 0px 0px 20px, #FF0000 0px 0px 10px,
+    #FF0000 0px 0px 4px;">WastGod</span>`;
       setTimeout(function () {
         socket.emit("username", username);
       }, 1000);
