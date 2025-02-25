@@ -52,6 +52,20 @@ document.addEventListener("DOMContentLoaded", () => {
     } 
     
     else if (
+      username == "822220"
+    ) {
+      admin = false;
+      username = `<span style="color: #ffffff; text-shadow:
+    #d400ff 0px 0px 40px, #d400ff 0px 0px 30px,
+    #d400ff 0px 0px 20px, #d400ff 0px 0px 10px,
+    #d400ff 0px 0px 4px;">@Kt</span>`;
+      setTimeout(function () {
+        socket.emit("username", username);
+      }, 1000);
+    }  
+    
+    
+    else if (
       username ==
       "Maurice_M0ss"
     ) {
@@ -95,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         log("/update [title] - forces all users to update");
         log("/log [message] - send system message");
         log("/restart - restarts server");
-        log("/kick [user] [reason] - Force a user to disconnect");
+        log("/kick [user] [reason] - Force a user to disconnect - WIP");
         log("<br>");
       } else if (fields[0].substring(1) == "msg") {
         if (fields[1] && fields[2]) {
